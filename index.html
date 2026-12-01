@@ -372,6 +372,7 @@ mark.vm1{background:#ffe066;color:#111;border-radius:2px}
 .mm.mq .rb{display:grid;width:2.5rem;height:2.5rem;padding:0;text-align:center;font-size:1.4rem}
 .mm.mq .lk{display:inline-block;width:auto;padding:.125rem .6rem;font-size:.8125rem}
 .mm.mq .mex{border-radius:.5rem;font-weight:500}.mm.mq .mex:hover{background:var(--sel)}
+.spn{width:2.75rem;height:2.75rem;border:4px solid var(--line,#d0d5dd);border-top-color:var(--b2);border-radius:50%;margin:1.75rem auto;animation:spn 1s linear infinite}@keyframes spn{to{transform:rotate(360deg)}}.hck{width:1.1rem;height:1.1rem;accent-color:var(--b2);margin-right:.5rem;vertical-align:middle}
 </style>
 </head>
 <body>
@@ -476,10 +477,10 @@ function mtV(){
  const H=hist.map((h,i)=>[h,i]).filter(x=>x[0].ms).slice(0,6);
  $("#app").innerHTML=topbar()+`<main class="rs wide"><h1>My Tests</h1><p>Full-length tests that behave like the real digital SAT, plus your own practice sets.</p>${unfin()}
 <div class="cd"><h2>Full-Length Practice Test</h2><p>Questions are picked at random from the Question Library to match the real test blueprint. After Module 1, the test decides in a moment whether your Module 2 is harder or easier, based on how you did.</p>
-<div class="row"><label class="fl" style="min-width:15rem">Sections<select id="gmode"><option value="full">Reading &amp; Writing + Math (98 questions)</option><option value="rw">Reading &amp; Writing only (54)</option><option value="m">Math only (44)</option></select></label><label class="ckl"><input type="checkbox" id="unfull"> No timer</label><label class="ckl"><input type="checkbox" id="grm"${GRM?' checked':''}> Remove active questions</label><button class="btn" data-a="gen"${GB?' disabled':''}>${GB?'Building…':'Start new test'}</button></div>
+<div class="row"><label class="fl" style="min-width:15rem">Sections<select id="gmode"><option value="full">Reading &amp; Writing + Math (98 questions)</option><option value="rw">Reading &amp; Writing only (54)</option><option value="m">Math only (44)</option></select></label>${tmUI('unfull','gtr','gtm')}<label class="ckl"><input type="checkbox" id="grm"${GRM?' checked':''}> Remove active questions</label><button class="btn" data-a="gen"${GB?' disabled':''}>${GB?'Building…':'Start new test'}</button></div>
 ${GB?`<p class="hint">${esc(GB)}</p>`:msg?`<p class="er2">${esc(msg)}</p>`:''}
-<details style="margin:0 1.5rem 1.125rem"><summary>How each module is built</summary><div style="overflow-x:auto"><table class="dt"><tr><th>Module</th><th>Easy</th><th>Medium</th><th>Hard</th></tr><tr><td>Reading &amp; Writing 1 (27)*</td><td>10</td><td>11</td><td>6</td></tr><tr><td>Reading &amp; Writing 2, harder*</td><td>4</td><td>7</td><td>16</td></tr><tr><td>Reading &amp; Writing 2, easier*</td><td>18</td><td>6</td><td>3</td></tr><tr><td>Math 1 (22)</td><td>8</td><td>9</td><td>5</td></tr><tr><td>Math 2, harder</td><td>3</td><td>6</td><td>13</td></tr><tr><td>Math 2, easier</td><td>15</td><td>5</td><td>2</td></tr></table></div><p class="hint" style="padding:0">Math numbers are averages from the official Bluebook tests. *Reading &amp; Writing numbers are scaled from them. Module 2 is harder when your Module 1 result, weighted by question difficulty, is at or above roughly 18 of 27 (15 of 22 in Math).</p></details></div>
-${H.length?`<h2>Recent full tests</h2><div class="cd lst">${H.map(([h,i])=>`<div class="lr" style="grid-template-columns:1fr auto"><span class="sk"><b>${esc(h.n)}</b><small>${h.ms.map(m=>esc(m.n.replace('Reading and Writing','R&W'))+' '+m.c+'/'+m.k).join(' · ')}</small></span><button class="btn alt sm" data-a="open" data-k="${i}">${h.s}/${h.N} · Analysis</button></div>`).join('')}</div><p><small class="hint">Every answer from a full test also counts in Solved Questions and Analyze.</small></p>`:''}
+<p class="hint" style="padding:0 1.5rem">Leave a time box empty for the real test time (Reading &amp; Writing 32 min, Math 35 min per module). “No timer” overrides both.</p><details style="margin:0 1.5rem 1.125rem"><summary>How each module is built</summary><div style="overflow-x:auto"><table class="dt"><tr><th>Module</th><th>Easy</th><th>Medium</th><th>Hard</th></tr><tr><td>Reading &amp; Writing 1 (27)*</td><td>10</td><td>11</td><td>6</td></tr><tr><td>Reading &amp; Writing 2, harder*</td><td>4</td><td>7</td><td>16</td></tr><tr><td>Reading &amp; Writing 2, easier*</td><td>18</td><td>6</td><td>3</td></tr><tr><td>Math 1 (22)</td><td>8</td><td>9</td><td>5</td></tr><tr><td>Math 2, harder</td><td>3</td><td>6</td><td>13</td></tr><tr><td>Math 2, easier</td><td>15</td><td>5</td><td>2</td></tr></table></div><p class="hint" style="padding:0">Math numbers are averages from the official Bluebook tests. *Reading &amp; Writing numbers are scaled from them. Module 2 is harder when your Module 1 result, weighted by question difficulty, is at or above roughly 18 of 27 (15 of 22 in Math).</p></details></div>
+${H.length?`<h2>Recent full tests</h2>${hbar(H.map(([h])=>h.d))}<div class="cd lst">${H.map(([h,i])=>`<div class="lr" style="grid-template-columns:${HX.on?'auto ':''}1fr auto">${hck(h)}<span class="sk"><b>${esc(h.n)}</b><small>${h.ms.map(m=>esc(m.n.replace('Reading and Writing','R&W'))+' '+m.c+'/'+m.k).join(' · ')}</small></span><button class="btn alt sm" data-a="open" data-k="${i}">${h.s}/${h.N} · Analysis</button></div>`).join('')}</div><p><small class="hint">Every answer from a full test also counts in Solved Questions and Analyze.</small></p>`:''}
 ${fxCards()}<h2>Practice sets</h2><div class="hg">${all().map((T,i)=>`<div class="cd"><h2>${esc(T.name)}</h2><p>${T.q.length} questions${T.mods?" · "+T.mods.length+" modules":""}</p><div class="row"><label>Minutes <input type="number" id="mn${i}" min="1" max="300" step="1" value="${T.mins}"></label><label class="ckl"><input type="checkbox" id="un${i}"> No timer</label><button class="btn sm" data-a="start" data-k="${i}">Start</button>${T.b?"":`<button class="btn alt sm" data-a="del" data-k="${i-BUILT.length}">Delete</button>`}</div></div>`).join("")}</div>
 <details><summary>Create your own tests</summary><div class="row"><button class="btn alt" data-a="build">Build a full-length test from files</button></div><p>Or paste the JSON that Claude gives you for a short test.</p><textarea id="imp" placeholder='{"name":"My test","mins":20,"questions":[{"t":"Grammar","p":"Sentence with ___ blank.","c":["A","B","C","D"],"a":0,"e":"Why A is right"}]}'></textarea><div class="row"><button class="btn" data-a="imp">Add test</button><span id="impm">${esc(msg)}</span></div></details></main>`;$('#app').insertAdjacentHTML('beforeend',extras())}
 function anV(){
@@ -488,7 +489,7 @@ function anV(){
 <div class="row"><button class="btn alt sm" data-a="sol">Open solved questions</button></div>
 <h2>By skill</h2>${X.skl.length?`<div class="cd" style="padding:1rem 1.5rem">${X.skl.map(([t,[r,m]])=>`<div class="br wk"><span title="${esc(t)}">${esc(t)}</span><div class="tr"><i style="width:${r/m*100}%"></i></div><b>${r}/${m}</b></div>`).join('')}</div>`:'<p>Solve questions in the Library to see your skills here.</p>'}
 <h2>By difficulty</h2>${dd.some(x=>x[2])?`<div class="cd" style="padding:1rem 1.5rem">${dd.map(([d,r,m])=>m?`<div class="br wk"><span>${DFN[d]}</span><div class="tr"><i style="width:${r/m*100}%"></i></div><b>${r}/${m}</b></div>`:'').join('')}</div>`:'<p>No data yet.</p>'}
-<h2>Past test results</h2>${hist.length?hist.slice(0,20).map((h,i)=>`<p>${h.q?`<button class="lk" data-a="open" data-k="${i}">View analysis</button> `:''}${new Date(h.d).toLocaleDateString()} · ${esc(h.n)} · <b>${h.s}/${h.N}</b> (${h.p}%)</p>`).join("")+'<button class="btn alt" data-a="clr">Clear history</button>':"<p>No tests finished yet.</p>"}</main>`;$('#app').insertAdjacentHTML('beforeend',extras())}
+<h2>Past test results</h2>${hist.length?hbar(hist.slice(0,20).map(h=>h.d))+hist.slice(0,20).map((h,i)=>`<p>${hck(h)}${h.q?`<button class="lk" data-a="open" data-k="${i}">View analysis</button> `:''}${new Date(h.d).toLocaleDateString()} · ${esc(h.n)} · <b>${h.s}/${h.N}</b> (${h.p}%)</p>`).join("")+'<button class="btn alt" data-a="clr">Clear history</button>':"<p>No tests finished yet.</p>"}</main>`;$('#app').insertAdjacentHTML('beforeend',extras())}
 function results(){if(S.ld){$("#app").innerHTML=topbar()+'<main class="rs wide"><h1>Loading your test…</h1></main>';return}
   const q=S.q,n=q.length,ok=q.map((x,k)=>okq(x,S.a[k])),un=S.a.map(a=>a===-1||a===''),ua=un.filter(Boolean).length,sc=ok.filter(Boolean).length,wr=n-sc-ua,p=Math.round(sc/n*100);
   const tp={};q.forEach((x,k)=>{const t=x.t||"General";tp[t]=tp[t]||[0,0];tp[t][1]++;if(ok[k])tp[t][0]++});
@@ -640,7 +641,7 @@ for(const f of [...t.files]){st.textContent='Reading '+f.name+'…';try{const x=
 const ta=document.querySelector('.bt[data-i="'+i+'"]');if(ta)ta.value=BL.m[i].t;t.value=''});
 const extras=()=>(cf?`<div class="ov" data-a="no"><div class="md" role="dialog" aria-label="Confirm"><h2>${esc(cf.t)}</h2><div class="bn"><button class="btn alt" data-a="no">Cancel</button>${cf.sv?'<button class="btn alt" data-a="yes">Leave without saving</button><button class="btn" data-a="svx">Save &amp; exit</button>':'<button class="btn" data-a="yes">Yes</button>'}</div></div></div>`:'')+(refOn?REF:'');
 function render(){
-  if(S.v==='home')home();else if(S.v==='r')results();else if(S.v==='bld')builder();else if(S.v==='mo')mover();else if(S.v==='br')brk();else $('#app').innerHTML=hd()+(S.v==='t'?test():review())+ft()+modal();$('#app').insertAdjacentHTML('beforeend',extras());applyHL();place();return;
+  if(S.v==='home')home();else if(S.v==='r')results();else if(S.v==='bld')builder();else if(S.v==='mo')mover();else if(S.v==='br')brk();else if(S.v==='ld')loadScr();else $('#app').innerHTML=hd()+(S.v==='t'?test():review())+ft()+modal();$('#app').insertAdjacentHTML('beforeend',extras());applyHL();place();return;
   if(S.v==="r")return results();
   $("#app").innerHTML=hd()+(S.v==="t"?test():review())+ft()+modal();
 }
@@ -651,7 +652,7 @@ function finish(){
     if(F.i<F.T.mods.length-1){S={v:'mo',full:F,brk:!F.T.mods[F.i].math&&F.T.mods[F.i+1].math};return}
     const R=F.res;S.q=R.flatMap(r=>r.q);S.a=R.flatMap(r=>r.a);S.tt=R.flatMap(r=>r.tt);S.T={name:F.T.name,math:0};S.u=1;S.ms=F.T.mods.map((m,i)=>F.res[i]?{n:m.name+(m.lvl?(m.lvl==='h'?' (harder)':' (easier)'):''),k:F.res[i].q.length,c:F.res[i].q.filter((x,k)=>okq(x,F.res[i].a[k])).length}:null).filter(Boolean);S.full=null;S.re=1}
   const sc=S.q.reduce((n,x,k)=>n+(okq(x,S.a[k])?1:0),0);
-  delP(PID);PID=0;recSol();hist.unshift({n:S.T.name,d:Date.now(),s:sc,N:N(),p:Math.round(sc/N()*100),q:S.q.map(slim),a:S.a,tt:S.tt,mt:S.T.math?1:0,L:S.q.some(x=>x.lib)?1:0,ms:S.ms});hist=hist.slice(0,20);SV("bb_hist",hist);
+  delP(PID);PID=0;const rsl=recSol();hist.unshift({sd:rsl.D,pv:rsl.pv,n:S.T.name,d:rsl.D,s:sc,N:N(),p:Math.round(sc/N()*100),q:S.q.map(slim),a:S.a,tt:S.tt,mt:S.T.math?1:0,L:S.q.some(x=>x.lib)?1:0,ms:S.ms});hist=hist.slice(0,20);SV("bb_hist",hist);
   S.v="r";S.nav=0;S.f="a";clearInterval(timer);
 }
 function clock(){clearInterval(timer);timer=setInterval(()=>{
@@ -673,14 +674,14 @@ document.addEventListener('input',e=>{const t=e.target;if(t.id==='gi'){const v=t
 document.addEventListener("click",e=>{
   const t=e.target.closest("[data-a]");
   if(!t||(t.classList.contains("ov")&&e.target!==t))return;
-  const a=t.dataset.a,k=+t.dataset.k,s=S,n=s.q?s.q.length:0;if(a!=="svx")PN='';if(a!=="more"&&a!=="qzm"&&a!=="qzp"&&a!=="qzr")s.mo=0;if(a!=="dirs")s.dr=0;if(a!=="set"&&a!=="zm"&&a!=="zp"&&a!=="zs"&&a!=="zr"&&a!=="th"&&a!=="ac")SETO=0;
-  if(a==="start"){PID=0;const T=all()[k];if(T.mods)startFull(T,$("#un"+k).checked);else start(T,$("#un"+k).checked,parseFloat($("#mn"+k).value))}
+  const a=t.dataset.a,k=+t.dataset.k,s=S,n=s.q?s.q.length:0;if(a!=="svx"){PN='';LERR=''}if(a!=="more"&&a!=="qzm"&&a!=="qzp"&&a!=="qzr")s.mo=0;if(a!=="dirs")s.dr=0;if(a!=="set"&&a!=="zm"&&a!=="zp"&&a!=="zs"&&a!=="zr"&&a!=="th"&&a!=="ac")SETO=0;
+  if(a==="start"){PID=0;const T=all()[k];if(T.mods){const v=Math.round(parseFloat($("#mn"+k).value));let T2=T;if(v>=1&&v<=300&&T.mins&&v!==T.mins){const f=v/T.mins;T2=Object.assign({},T,{_src:T,mins:v,mods:T.mods.map(m=>Object.assign({},m,{mins:Math.max(1,Math.round(m.mins*f))}))})}startFull(T2,$("#un"+k).checked)}else start(T,$("#un"+k).checked,parseFloat($("#mn"+k).value))}
   else if(a==="imp")importTest();
   else if(a==="del")cf={t:'Delete this test?',y:'del',k};
   else if(a==="clr")cf={t:'Clear all past results?',y:'clr'};
   else if(a==="exit")cf={t:'Leave this test? Your answers will be lost.',y:'exit'};
-  else if(a==="no")cf=0;else if(a==="set")SETO^=1;else if(a==="gen")startGen();else if(a==="fxs")startFix(k,t.dataset.m);else if(a==="svx"){if(pauseSave()){clearInterval(timer);PID=0;cf=0;PN='Saved. You can continue it any time under “Unfinished tests”.';S={v:'mt'};msg=''}else{cf=0;msg='Could not save this test.'}}else if(a==="rsm")resumeP(k);else if(a==="pdel")cf={t:'Delete this saved test?',y:'delp',k};else if(a==="th"){TH.d=k?1:0;SV("bb_theme",TH);applyTheme()}else if(a==="ac"){TH.c=t.dataset.c;SV("bb_theme",TH);applyTheme()}else if(a==="zr"){UZ=.9;SV("bb_z",UZ);setZ()}else if(a==="mt"||a==="an"){clearInterval(timer);S={v:a}}else if(a==="nback"){const p=HS.pop();if(p){GOBACK=1;S={v:p}}}else if(a==="gl"){GOAL=Math.min(100,Math.max(5,GOAL+k));SV("gb_goal",GOAL)}else if(a==="hq"){const l=quick(t.dataset.q);if(l.length)openQ(l,0)}
-  else if(a==="yes"){const y=cf.y;if(y==='del'){custom.splice(cf.k,1);SV('bb_tests',custom)}else if(y==='clr'){hist=[];SV('bb_hist',hist)}else if(y==='delp'){delP(cf.k)}else{clearInterval(timer);delP(PID);PID=0;S={v:'home'};msg=''}cf=0}
+  else if(a==="no")cf=0;else if(a==="set")SETO^=1;else if(a==="gen")startGen();else if(a==="fxs")startFix(k,t.dataset.m);else if(a==="svx"){if(pauseSave()){clearInterval(timer);PID=0;cf=0;PN='Saved. You can continue it any time under “Unfinished tests”.';S={v:'mt'};msg=''}else{cf=0;LERR='Could not save this test.'}}else if(a==="rsm")resumeP(k);else if(a==="pdel")cf={t:'Delete this saved test?',y:'delp',k};else if(a==="ldc"){LT++;S={v:'mt'}}else if(a==="hmode"){HX.on=HX.on?0:1;HX.sel=new Set()}else if(a==="hsel"){HX.sel.has(k)?HX.sel.delete(k):HX.sel.add(k);const y=scrollY;setTimeout(()=>scrollTo(0,y),0)}else if(a==="hall"){const ids=(t.dataset.ids||'').split(',').filter(Boolean).map(Number);if(ids.length&&ids.every(i=>HX.sel.has(i)))ids.forEach(i=>HX.sel.delete(i));else ids.forEach(i=>HX.sel.add(i));const y=scrollY;setTimeout(()=>scrollTo(0,y),0)}else if(a==="hdel"){const c=HX.sel.size;if(c)cf={t:'Delete '+c+' test'+(c>1?'s':'')+' from your history? Their answers will also be removed from Solved Questions and Analyze.',y:'delh'}}else if(a==="th"){TH.d=k?1:0;SV("bb_theme",TH);applyTheme()}else if(a==="ac"){TH.c=t.dataset.c;SV("bb_theme",TH);applyTheme()}else if(a==="zr"){UZ=.9;SV("bb_z",UZ);setZ()}else if(a==="mt"||a==="an"){clearInterval(timer);S={v:a}}else if(a==="nback"){const p=HS.pop();if(p){GOBACK=1;S={v:p}}}else if(a==="gl"){GOAL=Math.min(100,Math.max(5,GOAL+k));SV("gb_goal",GOAL)}else if(a==="hq"){const l=quick(t.dataset.q);if(l.length)openQ(l,0)}
+  else if(a==="yes"){const y=cf.y;if(y==='del'){custom.splice(cf.k,1);SV('bb_tests',custom)}else if(y==='clr'){hist=[];SV('bb_hist',hist)}else if(y==='delp'){delP(cf.k)}else if(y==='delh'){delHist()}else{clearInterval(timer);delP(PID);PID=0;S={v:'home'};msg=''}cf=0}
   else if(a==="home"){clearInterval(timer);S={v:'home'};msg=''}
   else if(a==="open"){const h=hist[k];S={v:'r',T:{name:h.n,math:h.mt},q:h.q,a:h.a,tt:h.tt,f:'a',re:1,u:1,ms:h.ms};if(h.L){S.ld=1;const me=S;hyd(h.q).then(q=>{me.q=q;me.ld=0;if(S===me)render()})}}
   else if(a==="retry")start(s.T,s.u,s.mins);
@@ -892,9 +893,8 @@ async function genFix(n,mode){const mods=[],rw=mode!=='m',m=mode!=='rw';
  if(rw)await add('rw','Section 1, Module 1: Reading and Writing','Section 1, Module 2: Reading and Writing',0,32,'Reading and Writing');
  if(m)await add('m','Section 2, Module 1: Math','Section 2, Module 2: Math',1,35,'Math');
  return{name:'Bluebook Practice Test '+n+(mode==='rw'?' (R&W)':mode==='m'?' (Math)':''),mins:mods.reduce((a,x)=>a+x.mins,0),full:1,adp:1,fix:1,math:0,q:[],mods,used:new Set()}}
-function startFix(n,mode){if(GB)return;const un=$('#unfix'),u=!!(un&&un.checked);GB='Loading Practice Test '+n+'…';render();
- genFix(n,mode).then(T=>{GB='';if(S.v!=='mt'){render();return}startFull(T,u);render()}).catch(e=>{GB='';msg='Could not load the test: '+(e.message||e);render()})}
-const fxCards=()=>`<div class="cd"><h2>Bluebook Practice Tests</h2><p>The official full-length tests from the Bluebook app, built from their exact question IDs in the Question Library. Module 1 is fixed. If you do well, Module 2 is the harder one from the test; if not, the easier one.</p><div class="row"><label class="ckl"><input type="checkbox" id="unfix"> No timer</label></div><div class="hg" style="padding:0 1.5rem 1.125rem">${FXN.map(n=>{const ok=fxHave(n),[f,t]=HAVE?fxFound(n):[0,0];return`<div class="cd" style="margin:0"><h2>Practice Test ${n}</h2>${ok?(HAVE&&f<t?`<p class="er2">${t-f} of ${t} questions not found in the library.</p>`:`<p class="hint">147 questions · R&amp;W + Math</p>${FXSUB[n]?`<p class="hint">${FXSUB[n]} question${FXSUB[n]>1?'s':''} use the closest library match (same skill, difficulty and answer letter), because the official ID is not in the library.</p>`:''}`):'<p class="hint">Question IDs are not in the list yet.</p>'}<div class="row"><button class="btn sm" data-a="fxs" data-k="${n}" data-m="full"${ok&&HAVE&&!GB?'':' disabled'}>Start</button><button class="btn alt sm" data-a="fxs" data-k="${n}" data-m="rw"${ok&&HAVE&&!GB?'':' disabled'}>R&amp;W</button><button class="btn alt sm" data-a="fxs" data-k="${n}" data-m="m"${ok&&HAVE&&!GB?'':' disabled'}>Math</button></div></div>`}).join('')}</div>${GB?`<p class="hint" style="padding:0 1.5rem">${esc(GB)}</p>`:''}</div>
+function startFix(n,mode){if(S.v==='ld')return;const tm=tmRead('unfix','fxr','fxm');beginLoad('Loading Practice Test '+n+'…','Getting your questions ready. This can take a few seconds.',()=>genFix(n,mode),T=>{tmApply(T,tm);startFull(T,tm.u);render()})}
+const fxCards=()=>`<div class="cd"><h2>Bluebook Practice Tests</h2><p>The official full-length tests from the Bluebook app, built from their exact question IDs in the Question Library. Module 1 is fixed. If you do well, Module 2 is the harder one from the test; if not, the easier one.</p><div class="row">${tmUI('unfix','fxr','fxm')}</div><p class="hint" style="padding:0 1.5rem">Leave a time box empty for the real test time (Reading &amp; Writing 32 min, Math 35 min per module). “No timer” overrides both.</p><div class="hg" style="padding:0 1.5rem 1.125rem">${FXN.map(n=>{const ok=fxHave(n),[f,t]=HAVE?fxFound(n):[0,0];return`<div class="cd" style="margin:0"><h2>Practice Test ${n}</h2>${ok?(HAVE&&f<t?`<p class="er2">${t-f} of ${t} questions not found in the library.</p>`:`<p class="hint">147 questions · R&amp;W + Math</p>${FXSUB[n]?`<p class="hint">${FXSUB[n]} question${FXSUB[n]>1?'s':''} use the closest library match (same skill, difficulty and answer letter), because the official ID is not in the library.</p>`:''}`):'<p class="hint">Question IDs are not in the list yet.</p>'}<div class="row"><button class="btn sm" data-a="fxs" data-k="${n}" data-m="full"${ok&&HAVE&&!GB?'':' disabled'}>Start</button><button class="btn alt sm" data-a="fxs" data-k="${n}" data-m="rw"${ok&&HAVE&&!GB?'':' disabled'}>R&amp;W</button><button class="btn alt sm" data-a="fxs" data-k="${n}" data-m="m"${ok&&HAVE&&!GB?'':' disabled'}>Math</button></div></div>`}).join('')}</div>${GB?`<p class="hint" style="padding:0 1.5rem">${esc(GB)}</p>`:''}</div>
 `;
 function prefetch(F){const n=F.T.mods[F.i+1];if(!n||n.q)return;const sec=n.key[0]==='m'?'m':'rw',l=route(F.res[F.res.length-1],sec);n.lvl=l;n.p=n.fx?fxMod(n.fx[l]):buildMod(sec+l,F.T.used)}
 async function genFull(mode){if(!HAVE||pool().length<60)throw new Error((GRM&&HAVE?'Not enough questions are left after removing active ones. Untick "Remove active questions" and try again.':'Not enough questions in the library. Keep the data folder next to index.html.'));
@@ -906,8 +906,7 @@ let GB='',GRM=ST('bb_grm')===0?0:1,TH=ST('bb_theme')||{d:0,c:'#1f9456'};const po
 const ACC=[['Green','#1f9456'],['Bluebook blue','#1a5fd0'],['Teal','#0f8b8d'],['Purple','#7040c9'],['Orange','#c25a0a'],['Rose','#c8365f']];
 function applyTheme(){const r=document.documentElement;r.dataset.theme=TH.d?'dark':'light';r.style.setProperty('--b2',TH.c)}
 applyTheme();
-function startGen(){if(GB)return;const el=$('#gmode'),un=$('#unfull'),ga=$('#grm'),mode=el?el.value:'full',u=!!(un&&un.checked);if(ga){GRM=ga.checked?1:0;SV('bb_grm',GRM)}GB='Building your test… the first one can take a little while.';render();
- genFull(mode).then(T=>{GB='';if(S.v!=='mt'){render();return}startFull(T,u);render()}).catch(e=>{GB='';msg='Could not build the test: '+(e.message||e);render()})}
+function startGen(){if(S.v==='ld')return;const el=$('#gmode'),ga=$('#grm'),mode=el?el.value:'full',tm=tmRead('unfull','gtr','gtm');if(ga){GRM=ga.checked?1:0;SV('bb_grm',GRM)}beginLoad('Building your test…','Picking questions from the Library. The first one can take a little while.',()=>genFull(mode),T=>{tmApply(T,tm);startFull(T,tm.u);render()})}
 const slim=x=>x.lib?{id:x.id,t:x.t,dm:x.dm,df:x.df,lib:1,_m:x._m,g:x.g,a:x.a}:x;
 const hyd=qs=>Promise.all(qs.map(x=>{const it=x.lib&&byId(x.id);return it?getQ(it).then(d=>mkQ(it,d)).catch(()=>x):x}));
 
@@ -920,35 +919,52 @@ function pauseSave(){
  if(!S.q||(S.v!=='t'&&S.v!=='v'))return false;
  const F=S.full,id=PID||Date.now(),e={id,d:Date.now(),name:F?F.T.name:S.T.name,v:S.v,i:S.i,a:S.a,m:S.m,x:S.x,e:S.e,t:S.t,tt:S.tt,hl:S.hl||{},u:S.u,h:S.h,mins:S.mins,n:S.q.length,an:ansd(S.a)};
  if(F){e.k='full';const T=F.T;e.s=T.mods[F.i].name+' ('+(F.i+1)+' of '+T.mods.length+')';
-  if(all().includes(T))e.F={ref:1,i:F.i,u:F.u,res:F.res.map(r=>({a:r.a,tt:r.tt}))};
+  if(all().includes(T._src||T))e.F={ref:1,mm:T.mods.map(m=>m.mins),i:F.i,u:F.u,res:F.res.map(r=>({a:r.a,tt:r.tt}))};
   else e.F={i:F.i,u:F.u,res:F.res.map(r=>({q:r.q.map(slim),a:r.a,tt:r.tt})),T:{name:T.name,mins:T.mins,adp:T.adp,fix:T.fix,full:1,math:0,used:[...(T.used||[])],mods:T.mods.map(m=>({name:m.name,sec:m.sec,math:m.math,mins:m.mins,key:m.key,lvl:m.lvl,fx:m.fx,q:m.q?m.q.map(slim):null}))}}}
  else{if(!all().includes(S.T))return false;e.k='set';e.s='Practice set'}
  const old=PAUSED;PAUSED=[e].concat(PAUSED.filter(x=>x.id!==id)).slice(0,12);
  if(!svP()){PAUSED=old;return false}return true}
 async function resumeP(id){
- const e=PAUSED.find(x=>x.id===id);if(!e||GB)return;
- GB='Opening your saved test…';render();
+ const e=PAUSED.find(x=>x.id===id);if(!e||S.v==='ld')return;
+ const tok=++LT;S={v:'ld',lt:'Opening your saved test…',ls:'Restoring your answers.'};render();
  try{
   if(e.k==='full'){
    let F;
-   if(e.F.ref){const T=all().find(t=>t.name===e.name&&t.mods);if(!T)throw new Error('This test no longer exists, so it cannot be continued.');
+   if(e.F.ref){let T=all().find(t=>t.name===e.name&&t.mods);if(!T)throw new Error('This test no longer exists, so it cannot be continued.');if(e.F.mm)T=Object.assign({},T,{_src:T,mods:T.mods.map((m,j)=>Object.assign({},m,{mins:e.F.mm[j]||m.mins}))});
     F={T,i:e.F.i,u:e.F.u,res:e.F.res.map((r,j)=>({q:T.mods[j].q,a:r.a,tt:r.tt}))}}
    else{const hy=qs=>qs?hyd(qs):Promise.resolve(null);
     const mods=await Promise.all(e.F.T.mods.map(async m=>Object.assign({},m,{q:await hy(m.q)})));
     const res=await Promise.all(e.F.res.map(async r=>({q:await hyd(r.q),a:r.a,tt:r.tt})));
     F={T:Object.assign({},e.F.T,{mods,q:[],used:new Set(e.F.T.used)}),i:e.F.i,u:e.F.u,res}}
    const m=F.T.mods[F.i];if(!m||!m.q||m.q.length!==e.a.length)throw new Error('This test has changed since you saved it, so it cannot be continued.');
-   start({name:F.T.name,mins:m.mins,q:m.q,math:m.math,sec:m.sec},F.u,e.mins);S.full=F}
+   if(LT!==tok||S.v!=='ld')return;start({name:F.T.name,mins:m.mins,q:m.q,math:m.math,sec:m.sec},F.u,e.mins);S.full=F}
   else{const T=all().find(t=>t.name===e.name&&!t.mods);if(!T)throw new Error('This practice set no longer exists, so it cannot be continued.');
    if(T.q.length!==e.a.length)throw new Error('This practice set has changed since you saved it, so it cannot be continued.');
    start(T,e.u,e.mins)}
   Object.assign(S,{v:e.v,i:e.i,a:e.a,m:e.m,x:e.x,e:e.e,t:e.t,tt:e.tt,hl:e.hl||{},h:e.h});
-  PID=e.id;GB='';render()
- }catch(err){clearInterval(timer);GB='';msg=String(err&&err.message||err);S={v:'mt'};render()}}
+  PID=e.id;render()
+ }catch(err){if(LT!==tok)return;clearInterval(timer);LERR=String(err&&err.message||err);S={v:'mt'};render()}}
 const whenP=d=>new Date(d).toLocaleString([],{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
-const unfin=()=>(PN?`<p class="good" style="margin:.5rem 0">${esc(PN)}</p>`:'')+(PAUSED.length?`<h2>Unfinished tests</h2><div class="cd lst">${PAUSED.map(e=>`<div class="lr" style="grid-template-columns:1fr auto auto"><span class="sk"><b>${esc(e.name)}</b><small>${esc(e.s)} · ${e.an}/${e.n} answered${e.u?'':' · '+fmt(Math.max(e.t,0))+' left'} · saved ${whenP(e.d)}</small></span><button class="btn sm" data-a="rsm" data-k="${e.id}"${GB?' disabled':''}>Resume</button><button class="btn alt sm" data-a="pdel" data-k="${e.id}">Delete</button></div>`).join('')}</div>${GB?`<p class="hint">${esc(GB)}</p>`:''}${!GB&&msg?`<p class="er2">${esc(msg)}</p>`:''}`:'');
+const unfin=()=>(LERR?`<p class="er2" style="margin:.5rem 0">${esc(LERR)}</p>`:'')+(PN?`<p class="good" style="margin:.5rem 0">${esc(PN)}</p>`:'')+(PAUSED.length?`<h2>Unfinished tests</h2><div class="cd lst">${PAUSED.map(e=>`<div class="lr" style="grid-template-columns:1fr auto auto"><span class="sk"><b>${esc(e.name)}</b><small>${esc(e.s)} · ${e.an}/${e.n} answered${e.u?'':' · '+fmt(Math.max(e.t,0))+' left'} · saved ${whenP(e.d)}</small></span><button class="btn sm" data-a="rsm" data-k="${e.id}"${GB?' disabled':''}>Resume</button><button class="btn alt sm" data-a="pdel" data-k="${e.id}">Delete</button></div>`).join('')}</div>`:'');
 const pausedHome=()=>PAUSED.length?`<div class="cd"><h2>Continue your test</h2><p><b>${esc(PAUSED[0].name)}</b><br><small class="hint">${esc(PAUSED[0].s)} · saved ${whenP(PAUSED[0].d)}${PAUSED.length>1?' · +'+(PAUSED.length-1)+' more':''}</small></p><div class="row"><button class="btn sm" data-a="mt">Open unfinished tests</button></div></div>`:'';
-function recSol(){let ch=0;S.q.forEach((x,k)=>{if(!x.lib||S.a[k]===-1||S.a[k]==='')return;const o=SOL[x.id];SOL[x.id]={r:okq(x,S.a[k])?1:0,a:S.a[k],t:S.tt[k],d:Date.now(),n:(o?o.n:0)+1};ch=1});if(ch)SV('gb_sol',SOL)}
+
+/* ===== Loading screen, custom timers, deleting finished tests ===== */
+let LT=0,LERR='',HX={on:0,sel:new Set()},TMS=ST('gb_tms')||{};
+function loadScr(){$('#app').innerHTML='<main class="mo"><h1>'+esc(S.lt||'Loading…')+'</h1><p>'+esc(S.ls||'')+'</p><div class="spn" role="status" aria-label="Loading"></div><p><button class="btn alt" data-a="ldc">Cancel</button></p></main>'}
+function beginLoad(lt,ls,job,done){const tok=++LT;S={v:'ld',lt,ls};render();let p;try{p=Promise.resolve(job())}catch(e){p=Promise.reject(e)}
+ p.then(T=>{if(LT===tok&&S.v==='ld')done(T)}).catch(e=>{if(LT===tok&&S.v==='ld'){LERR='Could not load the test: '+(e&&e.message||e);S={v:'mt'};render()}})}
+const tmUI=(un,r,m)=>`<label class="ckl"><input type="checkbox" id="${un}"> No timer</label><label class="fl" style="min-width:8.5rem">R&amp;W min / module<input type="number" id="${r}" min="1" max="300" step="1" placeholder="32" value="${esc(String(TMS[r]||''))}"></label><label class="fl" style="min-width:8.5rem">Math min / module<input type="number" id="${m}" min="1" max="300" step="1" placeholder="35" value="${esc(String(TMS[m]||''))}"></label>`;
+const tmRead=(un,r,m)=>{const g=id=>{const e=$('#'+id),v=e?Math.round(+e.value):0;return v>=1&&v<=300?v:0},c=$('#'+un);return{u:!!(c&&c.checked),r:g(r),m:g(m)}};
+const tmApply=(T,t)=>{T.mods.forEach(x=>{const v=x.math?t.m:t.r;if(v>0)x.mins=v});T.mins=T.mods.reduce((a,x)=>a+x.mins,0)};
+document.addEventListener('input',e=>{const t=e.target;if(t&&t.id&&/^(fxr|fxm|gtr|gtm)$/.test(t.id)){TMS[t.id]=t.value;SV('gb_tms',TMS)}});
+const hbar=ids=>HX.on?`<div class="row" style="margin:.5rem 0"><button class="btn alt sm" data-a="hall" data-ids="${ids.join(',')}">${ids.length&&ids.every(i=>HX.sel.has(i))?'Clear selection':'Select all'}</button><button class="btn sm" data-a="hdel"${HX.sel.size?'':' disabled'}>Delete selected (${HX.sel.size})</button><button class="btn alt sm" data-a="hmode">Done</button></div>`:`<div class="row" style="margin:.5rem 0"><button class="btn alt sm" data-a="hmode">Select</button></div>`;
+const hck=h=>HX.on?`<input type="checkbox" class="hck" data-a="hsel" data-k="${h.d}"${HX.sel.has(h.d)?' checked':''} aria-label="Select this test">`:'';
+function delHist(){let ch=0;const ids=HX.sel;
+ hist.filter(h=>ids.has(h.d)).forEach(h=>{
+  if(h.pv){Object.keys(h.pv).forEach(id=>{const c=SOL[id];if(c&&c.d===h.sd){if(h.pv[id])SOL[id]=h.pv[id];else delete SOL[id];ch=1}})}
+  else if(h.q){h.q.forEach(x=>{if(!x||!x.id)return;const c=SOL[x.id];if(c&&c.d<=h.d+50&&c.d>=h.d-5000){delete SOL[x.id];ch=1}})}});
+ hist=hist.filter(h=>!ids.has(h.d));SV('bb_hist',hist);if(ch)SV('gb_sol',SOL);HX={on:0,sel:new Set()}}
+function recSol(){let ch=0;const D=Date.now(),pv={};S.q.forEach((x,k)=>{if(!x.lib||S.a[k]===-1||S.a[k]==='')return;const o=SOL[x.id];if(!(x.id in pv))pv[x.id]=o||0;SOL[x.id]={r:okq(x,S.a[k])?1:0,a:S.a[k],t:S.tt[k],d:D,n:(o?o.n:0)+1};ch=1});if(ch)SV('gb_sol',SOL);return{D,pv}}
 const qtx=x=>x.lib?(x._m?(x.qi?img(x.qi,x.qw):`<p class="ps">${esc(x.p)}</p>`):`<div class="ps">${para(x.p).replace(/___+/,'<span class="blank"></span>')}</div>`):`<p class="ps">${(x._m||S.T.math)?esc(x.p):blank(x.p)}</p>`;
 const ch=(x,j)=>x.c&&x.c[j]!==undefined?L[j]+". "+(x.cw?img(x.c[j],x.cw[j]):esc(x.c[j])):'–';
 const rat=x=>x.lib?(x.ri?img(x.ri,x.rw):para(x.e)):`<p>${esc(x.e||"")}</p>`;
@@ -1084,11 +1100,11 @@ document.addEventListener('keydown',e=>{if(S.v!=='voc'||!VS.m)return;const m=VS.
 })();
 
 /* ===== Browser history routing + transitions ===== */
-let POP=0,lastK='';
+let POP=0,lastK='',lastSV='';
 const RT=()=>TOPV[S.v]?S.v:S.v==='lq'?'lib/q':S.v==='r'?'results':'test';
 function syncURL(){const r='#'+RT();if(location.hash===r)return;POP?history.replaceState(null,'',r):history.pushState(null,'',r)}
 const _r1=render;
-render=function(){const a=$('#app');a.classList.remove('anim');_r1();const k=RT()+(S.v==='lq'&&P?P.i:'')+(S.v==='t'||S.v==='v'?S.v+S.i:'');if(k!==lastK)a.classList.add('anim');lastK=k;syncURL()};
+render=function(){const a=$('#app');a.classList.remove('anim');if(S.v!==lastSV){HX={on:0,sel:new Set()};lastSV=S.v}_r1();const k=RT()+(S.v==='lq'&&P?P.i:'')+(S.v==='t'||S.v==='v'?S.v+S.i:'');if(k!==lastK)a.classList.add('anim');lastK=k;syncURL()};
 addEventListener('popstate',()=>{const h=location.hash.slice(1)||'home',inT=['t','v','mo','br'].includes(S.v);
  if(inT&&h!=='test'){history.pushState(null,'','#test');cf=(S.v==='t'||S.v==='v')?{t:'Leave this test? Save it to continue later, or leave without saving and lose your answers.',y:'exit',sv:1}:{t:'Leave this test? Your answers will be lost.',y:'exit'};render();return}
  POP=1;clearInterval(timer);clearInterval(bt);cf=0;S={v:TOPV[h]?h:h==='test'?'mt':h==='lib/q'?'lib':'home'};render();POP=0});
