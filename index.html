@@ -10,6 +10,8 @@
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <meta name="apple-mobile-web-app-title" content="Greenbook">
 <meta name="theme-color" content="#379460">
+<meta name="description" content="Bluebook-style SAT Reading &amp; Writing and Math practice: timed tests, question library, vocab, analytics. Works offline.">
+<link rel="manifest" href="manifest.webmanifest">
 <script>
 var DKEY='dcb31709b452b1cf9dc26972add0fda6',DERR='';
 function loadDesmos(cb){var v=['1.13','1.12','1.11'],i=0;(function t(){if(window.Desmos||i>=v.length){DERR=window.Desmos?'':'The Desmos script could not be downloaded.';return cb&&cb(!!window.Desmos)}var e=document.createElement('script');e.src='https://www.desmos.com/api/v'+v[i++]+'/calculator.js?apiKey='+DKEY;e.onload=function(){cb&&cb(!!window.Desmos)};e.onerror=t;document.head.appendChild(e)})()}
@@ -373,6 +375,10 @@ mark.vm1{background:#ffe066;color:#111;border-radius:2px}
 .mm.mq .lk{display:inline-block;width:auto;padding:.125rem .6rem;font-size:.8125rem}
 .mm.mq .mex{border-radius:.5rem;font-weight:500}.mm.mq .mex:hover{background:var(--sel)}
 .spn{width:2.75rem;height:2.75rem;border:4px solid var(--line,#d0d5dd);border-top-color:var(--b2);border-radius:50%;margin:1.75rem auto;animation:spn 1s linear infinite}@keyframes spn{to{transform:rotate(360deg)}}.hck{width:1.1rem;height:1.1rem;accent-color:var(--b2);margin-right:.5rem;vertical-align:middle}
+#toast{position:fixed;left:50%;bottom:calc(1.25rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:.6rem 1rem;border-radius:.625rem;font-size:.9rem;z-index:9999;max-width:90vw;box-shadow:0 4px 16px rgba(0,0,0,.25)}#toast[hidden]{display:none}
+.bkn{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem;border:1px solid var(--line);background:var(--soft);border-radius:.75rem;padding:.75rem 1rem;margin:.75rem 0}.bkn span{flex:1 1 16rem}
+.ss .sd.kb{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -446,7 +452,7 @@ function start(T,u,m){
   clock();
 }
 const grid=()=>`<div class="gr">${S.q.map((_,k)=>`<button class="sq${S.a[k]!==-1?" a":""}${S.m[k]?" m":""}${S.v==="t"&&k===S.i?" c":""}" data-a="go" data-k="${k}" aria-label="Question ${k+1}">${k+1}</button>`).join("")}</div>`;
-const NAME='Abdullah Otkur',SEC=()=>S.T.sec||(S.T.math?'Section 2, Module 1: Math':'Section 1, Module 1: Reading and Writing');
+const SEC=()=>S.T.sec||(S.T.math?'Section 2, Module 1: Math':'Section 1, Module 1: Reading and Writing');
 const DIR=()=>S.T.math?'The questions in this section address a number of important math skills. Use of a calculator is permitted for all questions. A reference sheet is provided. Unless otherwise indicated, all variables and expressions represent real numbers, figures are drawn to scale, and functions are defined for real-number inputs.':'The questions in this section address a number of important reading and writing skills. Each question includes one or more passages, which may include a table or graph. Read each passage and question carefully, and then choose the best answer.';
 const hd=()=>`<header><div class="hd"><div class="hl"><div class="t1">${SEC()}</div><button class="dr" data-a="dirs">Directions ⌄</button>${S.dr?`<div class="mm" style="left:0;right:auto;width:420px;padding:14px;text-align:left">${DIR()}</div>`:''}</div><div class="tm"><span id="tm">${S.h||S.u?"":fmt(Math.max(S.t,0))}</span><button class="lk" data-a="hide">${S.h?"Show":"Hide"}</button></div><div class="tools">${S.T.math?`<button class="tl${calcOn?' on':''}" data-a="calc"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="3" width="16" height="20" rx="2"/><rect x="8" y="6" width="10" height="4"/><path d="M8 14h2M12 14h2M16 14h2M8 18h2M12 18h2M16 18h2"/></svg>Calculator</button><button class="tl${refOn?' on':''}" data-a="ref"><i class="xs">x<sup>2</sup></i>Reference</button>`:'<span class="tl">✎ Highlights &amp; Notes</span>'}<span class="mw"><button class="tl" data-a="more"><b class="dots3">⋮</b>More</button>${S.mo?`<div class="mm mq">${qzBox()}<button class="mex" data-a="svx" style="font-weight:700">Save &amp; exit</button><button class="mex" data-a="exit">Exit without saving</button></div>`:''}</span></div></div><div class="dash"></div><div class="pt">THIS IS A PRACTICE TEST</div></header>`;
 function test(){
@@ -655,10 +661,11 @@ function finish(){
   delP(PID);PID=0;const rsl=recSol();hist.unshift({sd:rsl.D,pv:rsl.pv,n:S.T.name,d:rsl.D,s:sc,N:N(),p:Math.round(sc/N()*100),q:S.q.map(slim),a:S.a,tt:S.tt,mt:S.T.math?1:0,L:S.q.some(x=>x.lib)?1:0,ms:S.ms});hist=hist.slice(0,20);SV("bb_hist",hist);
   S.v="r";S.nav=0;S.f="a";clearInterval(timer);
 }
-function clock(){clearInterval(timer);timer=setInterval(()=>{
-  if(S.v==="t")S.tt[S.i]++;
+function clock(){clearInterval(timer);let last=Date.now();timer=setInterval(()=>{
+  const now=Date.now(),d=Math.max(1,Math.floor((now-last)/1000));last+=d*1000;
+  if(S.v==="t")S.tt[S.i]+=d;
   if(S.u)return;
-  S.t--;const el=$("#tm");if(el&&!S.h)el.textContent=fmt(Math.max(S.t,0));
+  S.t-=d;const el=$("#tm");if(el&&!S.h)el.textContent=fmt(Math.max(S.t,0));
   if(S.t<=0){finish();render()}
 },1000)}
 function importTest(){
@@ -735,7 +742,7 @@ const topbar=()=>{const cur=({home:'home',lib:'lib',bld:'lib',mt:'mt',sol:'an',a
 <div class="zc"><button class="rb" data-a="zm" aria-label="Smaller"${UZ<=ZSTEPS[0]?' disabled':''}>−</button><b class="zv">${Math.round(UZ*100)}%</b><button class="rb" data-a="zp" aria-label="Larger"${UZ>=ZSTEPS[ZSTEPS.length-1]?' disabled':''}>+</button></div>
 <div class="zb" role="group" aria-label="Interface size steps">${ZSTEPS.map((v,n)=>`<button data-a="zs" data-k="${n}" class="${v<=UZ+.001?'f':''}${Math.abs(v-UZ)<.001?' cur':''}" style="height:${.6+n*.17}rem" aria-label="${Math.round(v*100)}%" title="${Math.round(v*100)}%"></button>`).join('')}</div></section>
 <section class="ss"><div class="sh"><span class="sl">Theme</span></div><span class="seg"><button data-a="th" data-k="0"${TH.d?'':' class="on"'}>☀ Light</button><button data-a="th" data-k="1"${TH.d?' class="on"':''}>☾ Dark</button></span></section>
-<section class="ss"><div class="sh"><span class="sl">Accent color</span></div><div class="sws">${ACC.map(([n,c])=>`<button class="swc${TH.c===c?' on':''}" data-a="ac" data-c="${c}" style="background:${c}" title="${n}" aria-label="${n}"></button>`).join('')}</div></section></div>`:''}</div></div>`};
+<section class="ss"><div class="sh"><span class="sl">Accent color</span></div><div class="sws">${ACC.map(([n,c])=>`<button class="swc${TH.c===c?' on':''}" data-a="ac" data-c="${c}" style="background:${c}" title="${n}" aria-label="${n}"></button>`).join('')}</div></section>${typeof bkSec==='function'?bkSec():''}</div>`:''}</div></div>`};
 function libV(){
  const A=ALLQ(),sub=A.filter(x=>!LB.test.length||LB.test.includes(x.s)),doms=uniq(sub.map(x=>x.d));LB.dom=LB.dom.filter(d=>doms.includes(d));const sks=uniq(sub.filter(x=>!LB.dom.length||LB.dom.includes(x.d)).map(x=>x.k));LB.sk=LB.sk.filter(k=>sks.includes(k));
  const L=LB.list=filt(),np=Math.max(1,Math.ceil(L.length/PG));LB.pg=Math.min(LB.pg,np-1);const pg=L.slice(LB.pg*PG,LB.pg*PG+PG);
@@ -747,7 +754,7 @@ function libV(){
 <div class="row" style="justify-content:center"><button class="btn alt sm" data-a="lpg" data-k="-1"${LB.pg?'':' disabled'}>Previous</button><span>Page ${LB.pg+1} of ${np}</span><button class="btn alt sm" data-a="lpg" data-k="1"${LB.pg<np-1?'':' disabled'}>Next</button></div></main>`}
 function openQ(list,i){P={list,i:0,t:0,h:0};goQ(i,1)}
 function goQ(i,first){const it=P.list[i];P.i=i;P.d=null;P.sel=-1;P.done=0;P.qt=0;P.err='';P.ok=undefined;P.self=0;S={v:'lq',T:{math:it.s==='m'?1:0,name:'Library'},hl:HLG(it.id),i:0,x:[[0,0,0,0]],e:0};
- if(first){clearInterval(PT);PT=setInterval(()=>{if(!P)return;P.t++;P.qt++;const e=$('#tm');if(e&&!P.h)e.textContent=fmt(P.t)},1000)}
+ if(first){clearInterval(PT);let l=Date.now();PT=setInterval(()=>{if(!P)return;const n=Date.now(),d=Math.max(1,Math.floor((n-l)/1000));l+=d*1000;P.t+=d;P.qt+=d;const e=$('#tm');if(e&&!P.h)e.textContent=fmt(P.t)},1000)}
  render();getQ(it).then(d=>{if(P&&P.i===i){P.d=d;render()}}).catch(e=>{if(P&&P.i===i){P.err=e.message;render()}});
  const nx=P.list[i+1];if(nx&&!nx.u&&HAVE)getQ(nx).catch(()=>{})}
 function lqV(){const it=P.list[P.i],d=P.d,M=it.s==='m',n=P.list.length,s=SOL[it.id],dn=P.done;
@@ -1111,6 +1118,56 @@ addEventListener('popstate',()=>{const h=location.hash.slice(1)||'home',inT=['t'
 (function(){const h=location.hash.slice(1);if(TOPV[h])S={v:h};history.replaceState(null,'','#'+(TOPV[h]?h:'home'))})();
 setZ();
 render();
+</script>
+<script>
+/* Greenbook extras: backup/restore, offline pack, keyboard shortcuts, PWA */
+(function(){
+const KEEP=k=>/^(gb|bb)_/.test(k)&&!/^gb_bk/.test(k),KEYS=()=>Object.keys(localStorage).filter(KEEP);
+const HOSTED=/^https?:/.test(location.protocol),SW=HOSTED&&'serviceWorker' in navigator;
+function toast(m,sticky){let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.hidden=false;clearTimeout(toast.h);if(!sticky)toast.h=setTimeout(()=>{t.hidden=true},4000)}
+function exportBackup(){try{const data={};KEYS().forEach(k=>{data[k]=localStorage.getItem(k)});
+ const blob=new Blob([JSON.stringify({app:'greenbook',v:1,at:new Date().toISOString(),data})],{type:'application/json'}),a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download='greenbook-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();
+ setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);localStorage.setItem('gb_bkat',String(Date.now()));
+ toast('Backup downloaded ('+Object.keys(data).length+' items). Keep the file somewhere safe.');const n=document.getElementById('bkn');if(n)n.remove()}catch(e){toast('Backup failed: '+e.message)}}
+function importBackup(){const i=document.createElement('input');i.type='file';i.accept='application/json,.json';
+ i.onchange=()=>{const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const old={};KEYS().forEach(k=>old[k]=localStorage.getItem(k));
+  try{const d=JSON.parse(r.result);if(!d||d.app!=='greenbook'||!d.data||typeof d.data!=='object')throw new Error('This is not a Greenbook backup file.');
+   const ks=Object.keys(d.data).filter(k=>KEEP(k)&&typeof d.data[k]==='string');if(!ks.length)throw new Error('The backup file is empty.');
+   if(!confirm('Restore '+ks.length+' items from '+(d.at?new Date(d.at).toLocaleDateString():'this backup')+'? This replaces the progress currently on this device.'))return;
+   KEYS().forEach(k=>localStorage.removeItem(k));ks.forEach(k=>localStorage.setItem(k,d.data[k]));toast('Restored. Reloading…',1);setTimeout(()=>location.reload(),700)}
+  catch(e){try{KEYS().forEach(k=>localStorage.removeItem(k));Object.keys(old).forEach(k=>localStorage.setItem(k,old[k]))}catch(_){}toast(e.message||'Could not read that file.')}};r.readAsText(f)};i.click()}
+async function saveOffline(full){
+ if(!SW||!window.caches){toast('Offline saving needs the hosted (https) version of the site.');return}
+ try{const est=navigator.storage&&navigator.storage.estimate?await navigator.storage.estimate():null;if(est&&est.quota&&est.quota-est.usage<(full?190:30)*1048576){toast('Not enough free storage on this device.');return}}catch(e){}
+ if(full&&!confirm('Math questions include figures and take about 125 MB. Download now? Wi-Fi is recommended.'))return;
+ const c=await caches.open('gb-data-v1'),a=full?41:0,b=full?82:40,q=[];for(let i=a;i<=b;i++)q.push('data/c'+i+'.js');let n=0,bad=0;const tot=q.length;
+ const w=async()=>{while(q.length){const u=q.shift();try{if(!(await c.match(u))){const r=await fetch(u);if(!r.ok)throw 0;await c.put(u,r)}}catch(e){bad++}n++;toast('Saving for offline… '+n+'/'+tot,1)}};
+ await Promise.all([w(),w(),w()]);toast(bad?bad+' files failed. Try again on a stable connection.':(full?'Math questions saved for offline use.':'Reading & Writing questions saved for offline use.'));
+ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}
+window.bkSec=()=>{const last=+localStorage.getItem('gb_bkat')||0;
+ return `<section class="ss"><div class="sh"><span class="sl">Your data</span></div><p class="sd">Progress is stored only in this browser. Save a backup file to move it to another device or recover it.</p><div class="row" style="gap:.5rem;margin:.25rem 0"><button class="btn alt sm" data-a="bkx">Export backup</button><button class="btn alt sm" data-a="bki">Import backup</button></div><p class="sd">${last?'Last backup: '+new Date(last).toLocaleDateString():'No backup yet.'}</p></section>`+
+ `<section class="ss"><div class="sh"><span class="sl">Offline</span></div>${SW?`<p class="sd">Save questions on this device so practice works without internet.</p><div class="row" style="gap:.5rem;margin:.25rem 0"><button class="btn alt sm" data-a="ofl">Reading &amp; Writing (~6 MB)</button><button class="btn alt sm" data-a="ofl2">Math (~125 MB)</button></div>`:'<p class="sd">Offline mode works on the hosted (https) version of the site.</p>'}</section>`+
+ `<section class="ss"><div class="sh"><span class="sl">Keyboard</span></div><p class="sd kb">A–D or 1–4 answer · ← → move · M mark · E eliminate</p></section>`};
+window.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a;
+ if(a==='bkx')exportBackup();else if(a==='bki')importBackup();else if(a==='ofl')saveOffline(0);else if(a==='ofl2')saveOffline(1);
+ else if(a==='bkz'){localStorage.setItem('gb_bkz',String(Date.now()));const n=document.getElementById('bkn');if(n)n.remove()}else return;
+ e.stopPropagation()},true);
+function nudge(){if(S.v!=='home'||document.getElementById('bkn'))return;
+ const last=Math.max(+localStorage.getItem('gb_bkat')||0,+localStorage.getItem('gb_bkz')||0),has=Object.keys(SOL||{}).length>=15||hist.length>=1;
+ if(!has||Date.now()-last<14*864e5)return;const h=document.querySelector('.rs h1');if(!h||!h.nextElementSibling)return;
+ h.nextElementSibling.insertAdjacentHTML('afterend','<div class="bkn" id="bkn"><span><b>Back up your progress.</b> It lives only in this browser, and clearing site data would erase it.</span><button class="btn sm" data-a="bkx">Back up now</button><button class="btn alt sm" data-a="bkz">Later</button></div>')}
+const _r2=render;render=function(){_r2();try{nudge()}catch(e){}};
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;const t=e.target;
+ if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable))return;if(cf||S.nav||!['t','v','lq'].includes(S.v))return;
+ const k=e.key.toLowerCase(),go=sel=>{const b=document.querySelector(sel);if(b&&!b.disabled){b.click();e.preventDefault();return 1}};
+ if(/^[a-d1-4]$/.test(k)){const j=/\d/.test(k)?+k-1:'abcd'.indexOf(k);if(S.v==='t')go('[data-a="pick"][data-k="'+j+'"]');else if(S.v==='lq')go('[data-a="gpick"][data-k="'+j+'"]')}
+ else if(k==='arrowright'&&S.v!=='lq')go('[data-a="next"]');else if(k==='arrowleft'&&S.v!=='lq')go('[data-a="back"]');
+ else if(k==='m'&&S.v==='t')go('[data-a="mark"]');else if(k==='e'&&S.v!=='v')go('[data-a="elim"]')});
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+if(SW)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+window.GBX={exportBackup,importBackup,saveOffline};
+})();
 </script>
 </body>
 </html>
