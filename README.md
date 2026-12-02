@@ -8,6 +8,17 @@ A free, offline-capable, Bluebook-style practice app for the digital SAT. It run
 - **Vocab notebook** with spaced repetition, built from words you highlight while solving
 - **Installable PWA** that works offline once questions are saved to the device
 
+## What's new in v4.3 (Bluebook parity, research-based)
+
+Checked against College Board's Bluebook tools page and SAT structure page, plus learning-science guidance (IES on retrieval practice and interleaving).
+
+| Area | Change |
+| --- | --- |
+| **5-minute alert** | Like Bluebook, a hidden timer comes back when 5 minutes remain in a module, turns red and shows a "5 minutes remaining" alert. |
+| **Line reader** | Bluebook's focus tool: a reading band that follows your pointer or finger. Turn it on from **More** or press **L**. Alt + ↑/↓ moves it from the keyboard. Works in tests and in the Library. |
+| **Grid-in entry rules** | Answers are limited to 5 characters (6 when negative). Only digits, `.`, `/` and a leading `-` can be typed, so no `%`, `$`, commas or mixed numbers. An **Answer preview** shows fractions stacked, as Bluebook does. |
+| **Mixed weak drill** | 10 questions interleaved from your top-5 priority skills (Home → Quick practice, and Analyze → Study next). Interleaving beats practicing one topic at a time. |
+
 ## What's new in v4.2
 
 | Area | Change |
@@ -102,7 +113,7 @@ It verifies that every question has content, answers are in range, grid-in quest
 
 ## Keyboard shortcuts
 
-`A–D` or `1–4` answer · `←` `→` move · `M` mark for review · `E` eliminate choices
+`A–D` or `1–4` answer · `←` `→` move · `M` mark for review · `E` eliminate choices · `L` line reader
 
 ## Notes and limits
 

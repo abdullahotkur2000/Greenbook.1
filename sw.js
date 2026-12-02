@@ -1,6 +1,6 @@
 /* Greenbook service worker.
    Bump V when the app shell changes. Bump DATA only when question data changes and cached chunks must be refetched. */
-const V='gb-shell-v5',DATA='gb-data-v1',NET_TIMEOUT=4000;
+const V='gb-shell-v6',DATA='gb-data-v1',NET_TIMEOUT=4000;
 const SHELL=['./','index.html','manifest.webmanifest','data/meta.js','favicon-32.png','icon-167.png','icon-512.png','apple-touch-icon.png'];
 
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL))));
