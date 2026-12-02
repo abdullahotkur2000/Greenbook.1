@@ -460,6 +460,7 @@ html[data-theme=dark] .lv.m2{color:#f0c36b}
 #lr{position:fixed;inset:0;pointer-events:none;z-index:40;display:none;--h:3.4rem}#lr.on{display:block}
 #lr i{position:fixed;left:0;right:0;background:rgba(0,0,0,.55)}#lr i:first-child{top:0;height:max(0px,calc(var(--y) - var(--h)/2))}#lr i:last-child{top:calc(var(--y) + var(--h)/2);bottom:0}
 @media print{#lr{display:none!important}}
+#tm.slow{color:#d98a00}
 </style>
 </head>
 <body>
@@ -579,12 +580,16 @@ ${fxCards()}<h2>Practice sets</h2><div class="hg">${all().map((T,i)=>`<div class
    and rank skills by how many points fixing them is worth. Pace = real test time per question. */
 const DW={rw:{'Craft and Structure':.28,'Information and Ideas':.26,'Standard English Conventions':.26,'Expression of Ideas':.2},m:{'Algebra':.35,'Advanced Math':.35,'Problem-Solving and Data Analysis':.15,'Geometry and Trigonometry':.15}};
 const PACE={rw:71,m:95},DWT={E:1,M:1.6,H:2.3};let AN={sec:'a'},_CAT=null;
+/* Share correct -> section score. Piecewise curve shaped like published Bluebook practice-test conversions
+   (approximate, unofficial; the real SAT uses IRT and no fixed table). */
+const PCURVE=[[0,200],[.11,310],[.23,380],[.34,440],[.45,490],[.57,540],[.68,600],[.8,670],[.91,740],[1,800]];
+const pScale=p=>{p=Math.max(0,Math.min(1,p));for(let i=1;i<PCURVE.length;i++){const[a,x]=PCURVE[i-1],[b,y]=PCURVE[i];if(p<=b)return x+(y-x)*(p-a)/(b-a)}return 800};
 const r10=v=>Math.max(200,Math.min(800,Math.round(v/10)*10)),dayK=t=>{const x=new Date(t);x.setHours(0,0,0,0);return x.getTime()};
 function catalog(){if(_CAT)return _CAT;const c={};act().forEach(x=>{const o=c[x.s+'|'+x.k]=c[x.s+'|'+x.k]||{s:x.s,d:x.d,k:x.k,tot:0};o.tot++});return _CAT=c}
 function estSec(E,sec){const a=E.filter(x=>x.it.s===sec);if(a.length<20)return{n:a.length};
  const dom={},all=[0,0];a.forEach(x=>{const k=DWT[x.it.f]||1.6,o=dom[x.it.d]=dom[x.it.d]||[0,0,0];o[0]+=k;o[2]++;all[0]+=k;if(x.s.r){o[1]+=k;all[1]+=k}});
  const gA=all[1]/all[0];let acc=0;Object.entries(DW[sec]).forEach(([d,w])=>{const o=dom[d],n=o?o[2]:0,sh=n/(n+6);acc+=w*(sh*(o?o[1]/o[0]:gA)+(1-sh)*gA)});
- const mid=200+600*Math.min(1,Math.max(0,(acc-.2)/.75)),mg=Math.min(120,Math.max(20,260/Math.sqrt(a.length)));
+ const mid=pScale(acc),mg=Math.min(120,Math.max(20,260/Math.sqrt(a.length)));
  return{n:a.length,mid,lo:r10(mid-mg),hi:r10(mid+mg)}}
 function skillAgg(E){const c=catalog(),m={};Object.entries(c).forEach(([key,o])=>{m[key]={...o,n:0,r:0,t:0,f:{E:[0,0],M:[0,0],H:[0,0]}}});
  E.forEach(x=>{const key=x.it.s+'|'+x.it.k,o=m[key]||(m[key]={s:x.it.s,d:x.it.d,k:x.it.k,tot:0,n:0,r:0,t:0,f:{E:[0,0],M:[0,0],H:[0,0]}});o.n++;o.t+=x.s.t||0;if(x.s.r)o.r++;const f=o.f[x.it.f];if(f){f[1]++;if(x.s.r)f[0]++}});
@@ -679,6 +684,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-why]');if(
 document.addEventListener('click',e=>{const t=e.target.closest('[data-an="sec"]');if(!t||S.v!=='an')return;AN.sec=t.dataset.v;render()});
 document.addEventListener('change',e=>{const t=e.target,k=t.dataset&&t.dataset.an;if(!k||S.v!=='an')return;
  if(k==='sat'){SV('gb_sat',t.value||'')}else if(k==='tgt'){const v=Math.round(+t.value/10)*10;SV('gb_tgt',v>=400&&v<=1600?v:0)}render()});
+/* Adaptive-test score estimate with a simple Rasch (1-parameter IRT) model, like the real SAT's IRT scoring in spirit:
+   ability is estimated from which questions were right, given their difficulty, so the harder Module 2 path can reach
+   higher scores than the same raw score on the easier path. Ability is then scored on a reference form
+   (Module 1 + harder Module 2 difficulty mix). Unofficial: College Board does not publish its item parameters. */
+const IRB={E:-1.2,M:0,H:1.2};
+function irtTheta(items){let th=0;for(let i=0;i<40;i++){let g=-th/4,h=-1/4;items.forEach(([d,r])=>{const p=1/(1+Math.exp(-(th-(IRB[d]??0))));g+=r-p;h-=p*(1-p)});const st=g/h;th-=st;if(Math.abs(st)<1e-6)break}return Math.max(-4,Math.min(4,th))}
+function irtScore(items,sec,cap){if(items.length&&items.every(x=>x[1]))return cap||800;if(!items.some(x=>x[1]))return 200;const th=irtTheta(items),ref=sec==='m'?[[11,'E'],[15,'M'],[18,'H']]:[[14,'E'],[18,'M'],[22,'H']];let n=0,p=0;ref.forEach(([c,d])=>{n+=c;p+=c/(1+Math.exp(-(th-IRB[d])))});return r10(Math.min(cap||800,pScale(p/n)))}
 function results(){if(S.ld){$("#app").innerHTML=topbar()+'<main class="rs wide"><h1>Loading your test…</h1></main>';return}
   const q=S.q,n=q.length,ok=q.map((x,k)=>okq(x,S.a[k])),un=S.a.map(a=>a===-1||a===''),ua=un.filter(Boolean).length,sc=ok.filter(Boolean).length,wr=n-sc-ua,p=Math.round(sc/n*100);
   const tp={};q.forEach((x,k)=>{const t=x.t||"General";tp[t]=tp[t]||[0,0];tp[t][1]++;if(ok[k])tp[t][0]++});
@@ -689,7 +701,7 @@ function results(){if(S.ld){$("#app").innerHTML=topbar()+'<main class="rs wide">
   const opts=(x,u)=>x.c&&!x.g?`<div class="ros">${x.c.map((c,j)=>`<div class="ro${j===x.a?' ok':j===u?' no':''}"><span class="lt">${L[j]}</span><span>${x.cw?img(c,x.cw[j]):esc(c)}</span><em>${j===x.a?'Correct':j===u?'Your answer':''}</em></div>`).join('')}</div>`:`<p>Your answer: <b>${u===-1||u===''?'none':esc(u)}</b><br>Correct answer: <b>${cor(x)}</b></p>`;
   const SL={c:'Correct',w:'Wrong',u:'Skipped'},col=p>=70?'var(--ok)':p>=50?'#d99a1e':'var(--bad)';
   const dif=['E','M','H'].map(d=>{const ix=q.map((x,k)=>x.df===d?k:-1).filter(k=>k>=0);return ix.length?bar(DFN[d],ix.filter(k=>ok[k]).length,ix.length):''}).join('');
-  $("#app").innerHTML=topbar()+`<main class="rs wide"><div class="hero"><div class="ring" style="--p:${p};--c:${col}"><b>${p}%</b></div><div><h1 style="margin:0">${esc(S.T.name)}</h1><div class="pills"><span class="pill c">✓ ${sc} correct</span><span class="pill w">✗ ${wr} wrong</span><span class="pill u">– ${ua} skipped</span></div><p class="hint" style="margin:.25rem 0">Score ${sc}/${n} · ${(()=>{const sc8=(c,k)=>r10(200+600*Math.max(0,Math.min(1,(c/k-.2)/.75)));if(S.ms&&S.ms.length){const g={};S.ms.forEach(m=>{const t=/math/i.test(m.n)?'Math':'R&amp;W',o=g[t]=g[t]||[0,0];o[0]+=m.c;o[1]+=m.k});const P=Object.entries(g).map(([t,[c,k]])=>[t,sc8(c,k)]);return 'Estimated '+P.map(([t,v])=>t+' <b>'+v+'</b>').join(' · ')+(P.length>1?' · Total <b>'+P.reduce((a,x)=>a+x[1],0)+'</b>':'')+' (unofficial)'}return 'Scale estimate <b>'+sc8(sc,n)+'</b>/800 (unofficial)'})()} · Total time ${fmt(tot)} · avg ${Math.round(tot/n)}s · slowest: Q${sl+1} (${S.tt[sl]}s)</p><p style="margin:.25rem 0">${weak?`Focus next on <b>${esc(weak[0])}</b>.`:'Every skill area was perfect. Nice work.'}</p></div></div>
+  $("#app").innerHTML=topbar()+`<main class="rs wide"><div class="hero"><div class="ring" style="--p:${p};--c:${col}"><b>${p}%</b></div><div><h1 style="margin:0">${esc(S.T.name)}</h1><div class="pills"><span class="pill c">✓ ${sc} correct</span><span class="pill w">✗ ${wr} wrong</span><span class="pill u">– ${ua} skipped</span></div><p class="hint" style="margin:.25rem 0">Score ${sc}/${n} · ${(()=>{const sc8=(c,k)=>r10(pScale(c/k));if(S.ms&&S.ms.length){const g={};q.forEach((x,k)=>{const t=x._m||/math/i.test(x.dm||'')||['Algebra','Advanced Math','Problem-Solving and Data Analysis','Geometry and Trigonometry'].includes(x.dm)?'Math':'R&amp;W';(g[t]=g[t]||[]).push([x.df||'M',ok[k]?1:0])});const ez=t=>S.ms.some(m=>m&&/easier/.test(m.n)&&(t==='Math')===/math/i.test(m.n)),P=Object.entries(g).map(([t,it])=>[t,irtScore(it,t==='Math'?'m':'rw',ez(t)?650:0)]);return 'Estimated '+P.map(([t,v])=>t+' <b>'+v+'</b>').join(' · ')+(P.length>1?' · Total <b>'+P.reduce((a,x)=>a+x[1],0)+'</b>':'')+' (unofficial)'}return 'Scale estimate <b>'+sc8(sc,n)+'</b>/800 (unofficial)'})()} · Total time ${fmt(tot)} · avg ${Math.round(tot/n)}s · slowest: Q${sl+1} (${S.tt[sl]}s)</p><p style="margin:.25rem 0">${weak?`Focus next on <b>${esc(weak[0])}</b>.`:'Every skill area was perfect. Nice work.'}</p></div></div>
 <div class="rbar"><div class="fcs">${[['a','All'],['w','Wrong'],['u','Skipped'],['c','Correct']].map(([v,t])=>`<button class="fc${F===v?' on':''}" data-r="f" data-v="${v}">${t} <b>${cnt[v]}</b></button>`).join('')}</div><div class="row" style="margin:0"><button class="lk" data-r="x">${S.ex?'Collapse all':'Expand all'}</button>${S.re?'':'<button class="btn sm" data-a="retry">Retake</button>'}<button class="btn alt sm" data-a="home">Home</button></div></div>
 <h2>Question map</h2><div class="qmap">${q.map((_,k)=>`<button class="rm ${st(k)}" data-r="j" data-k="${k}" title="Question ${k+1}: ${SL[st(k)]}">${k+1}</button>`).join('')}</div>
 <div class="hg"><div class="cd"><h2>By skill</h2><div style="padding:0 1.5rem 1.125rem">${tops.map(([t,[r,m]])=>bar(t,r,m)).join('')}</div></div><div class="cd"><h2>${S.ms?'Modules':'By difficulty'}</h2><div style="padding:0 1.5rem 1.125rem">${S.ms?S.ms.map(m=>bar(m.n,m.c,m.k)).join('')+(dif?'<hr style="border:0;border-top:1px solid var(--line)">'+dif:''):dif||'<p style="padding:0">No difficulty data.</p>'}</div></div></div>
@@ -951,7 +963,7 @@ function libV(){
 <div class="row" style="justify-content:center"><button class="btn alt sm" data-a="lpg" data-k="-1"${LB.pg?'':' disabled'}>Previous</button><span>Page ${LB.pg+1} of ${np}</span><button class="btn alt sm" data-a="lpg" data-k="1"${LB.pg<np-1?'':' disabled'}>Next</button></div></main>`}
 function openQ(list,i){P={list,i:0,t:0,h:0};goQ(i,1)}
 function goQ(i,first){const it=P.list[i];P.i=i;P.d=null;P.sel=-1;P.done=0;P.qt=0;P.err='';P.ok=undefined;P.self=0;S={v:'lq',T:{math:it.s==='m'?1:0,name:'Library'},hl:HLG(it.id),i:0,x:[[0,0,0,0]],e:0};
- if(first){clearInterval(PT);let l=Date.now();PT=setInterval(()=>{if(!P)return;const n=Date.now(),d=Math.max(1,Math.floor((n-l)/1000));l+=d*1000;P.t+=d;P.qt+=d;const e=$('#tm');if(e&&!P.h)e.textContent=fmt(P.t)},1000)}
+ if(first){clearInterval(PT);let l=Date.now();PT=setInterval(()=>{if(!P)return;const n=Date.now(),d=Math.max(1,Math.floor((n-l)/1000));l+=d*1000;P.t+=d;P.qt+=d;const e=$('#tm');if(e&&!P.h){e.textContent=fmt(P.t);const it=P.list[P.i],pc=it&&PACE[it.s],ov=pc&&!P.done&&P.qt>pc;e.classList.toggle('slow',!!ov);e.title=ov?'Over test pace on this question ('+fmt(pc)+')':''}},1000)}
  render();getQ(it).then(d=>{if(P&&P.i===i){P.d=d;render()}}).catch(e=>{if(P&&P.i===i){P.err=e.message;render()}});
  const nx=P.list[i+1];if(nx&&!nx.u&&HAVE)getQ(nx).catch(()=>{})}
 function lqV(){const it=P.list[P.i],d=P.d,M=it.s==='m',n=P.list.length,s=SOL[it.id],dn=P.done;

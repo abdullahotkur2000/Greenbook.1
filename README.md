@@ -8,6 +8,18 @@ A free, offline-capable, Bluebook-style practice app for the digital SAT. It run
 - **Vocab notebook** with spaced repetition, built from words you highlight while solving
 - **Installable PWA** that works offline once questions are saved to the device
 
+## What's new in v4.4
+
+| Area | Change |
+| --- | --- |
+| **Question text repaired** | PDF extraction had pulled accented letters out of names and words in 79 Reading & Writing questions ("Gabriela Gonz lez … á", "Chlo Zhao … é", "Navajo (Din )"). They now read correctly (González, Chloé Zhao, Diné). The script is `tools/fix_accents.py`. The Navajo sandpainting question (ca9dc00f), which was missing the words *iikááh* and *hataałii*, was fixed by hand. |
+| **Broken question fixed** | In e3bbf2bf, choices C and D had been merged into one, leaving only 3 choices. |
+| **Subscripts fixed** | Formulas and units that had lost their subscripts read correctly again: NH₃, N₂, H₂, PH₃, cm², mW/cm². |
+| **IRT-style full-test score** | Full adaptive tests use a simple Rasch (1-parameter IRT) estimate. The same raw score is worth more on the harder Module 2 path, and the easier path is capped at 650, as on the real SAT. |
+| **One score curve everywhere** | Analyze, test results and the IRT estimate share one curve shaped like Bluebook practice-test conversions. The old straight line was too harsh at the low end (30% correct showed ~300 instead of ~420). |
+| **Pace coach** | In the Library, the timer turns amber when a question runs past real test pace (R&W 1:11, Math 1:35). |
+| **Data cache refresh** | `DATA` in `sw.js` was bumped so installed copies download the repaired questions. |
+
 ## What's new in v4.3 (Bluebook parity, research-based)
 
 Checked against College Board's Bluebook tools page and SAT structure page, plus learning-science guidance (IES on retrieval practice and interleaving).
