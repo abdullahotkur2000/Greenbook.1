@@ -1,0 +1,77 @@
+# Greenbook – SAT practice (v3)
+
+A free, offline-capable, Bluebook-style practice app for the digital SAT. It runs entirely in the browser, with no account and no server.
+
+- **4,100+ questions** (Reading & Writing and Math) in a filterable library
+- **Timed practice tests** and adaptive full-length tests with a break, a Desmos calculator and a reference sheet
+- **Analytics**: accuracy by skill and difficulty, pacing, streaks, daily goal, past results
+- **Vocab notebook** with spaced repetition, built from words you highlight while solving
+- **Installable PWA** that works offline once questions are saved to the device
+
+## What's new in v3
+
+| Area | Change |
+| --- | --- |
+| **Smart review** (new) | Questions you miss return after 1, 3, 7, 14 and 30 days (Leitner-style). A "Smart review" card on the home screen shows what is due. Existing misses are picked up automatically. |
+| **Estimated score** (new) | The Analyze page shows a rough Reading & Writing / Math / total range from your Library history, weighted by difficulty. The range widens when you have solved few questions, and nothing is shown until 20 questions per section. It is an estimate, not an official score. |
+| **Smaller downloads** | All 10,360 question figures were converted from PNG to lossless WebP (pixel-for-pixel verified). The data folder shrank from 127 MB to 106 MB, and the offline Math pack from ~125 MB to ~105 MB. Old PNG data still loads. |
+| **Faster** | Question lookups use an index instead of rebuilding and scanning a 4,000-item array on every call. This speeds up stats, the home screen and the library. |
+| **Safer storage** | If the browser refuses to save (storage full or blocked), you now get a warning instead of silent data loss. |
+| **Better updates** | The service worker no longer force-activates. An "Update ready" bar appears and asks before reloading, with an extra warning if a test is in progress. It also checks for updates hourly. |
+| **Weak networks** | App files fall back to the cache after 4 seconds instead of hanging. |
+| **Offline downloader** | Chunk ranges are computed from the data instead of hard-coded, and storage checks match the new sizes. |
+| **Theme** | The first launch follows the device's light/dark setting. The existing Light/Dark switch still overrides it. |
+| **PWA polish** | Manifest `id`, `lang`, categories and home-screen shortcuts (Library, Vocab, My Tests), plus a `<noscript>` message and a proper page title. |
+| **Quality tooling** | `tools/validate.js` checks the whole question bank, and a GitHub Action runs it on every push. |
+
+## Project layout
+
+```
+index.html                 the whole app (HTML, CSS, JS)
+sw.js                      service worker (offline cache, update flow)
+manifest.webmanifest       PWA manifest
+data/meta.js               question index (id, section, skill, difficulty, answer)
+data/c0.js … c82.js        question content in chunks of 50, loaded on demand
+tools/validate.js          data integrity checker
+tools/convert_images_webp.py   lossless PNG → WebP converter for the chunks
+.github/workflows/         CI that runs the validator
+```
+
+## Run locally
+
+Any static server works, for example:
+
+```bash
+python3 -m http.server 8000     # then open http://localhost:8000
+```
+
+Opening `index.html` directly from disk also works, but offline mode and installation need `http(s)`.
+
+## Deploy (GitHub Pages)
+
+1. Upload the whole folder, including `data/`, to a repository.
+2. Settings → Pages → Branch: `main`, folder `/ (root)`.
+3. After changing the app shell, bump `V` in `sw.js` so devices refresh. Bump `DATA` only when question data changed and cached chunks must be re-downloaded.
+
+## Validate the data
+
+```bash
+node tools/validate.js
+```
+
+It verifies that every question has content, answers are in range, grid-in questions have an accepted answer, ids are unique and every embedded image is a valid PNG/WebP. The current bank passes with 0 errors.
+
+## Your data and privacy
+
+- Progress, settings and highlights live in your browser's `localStorage`. Use **Settings → Your data → Export backup** to move it between devices. A reminder appears every 14 days.
+- Nothing is uploaded. Two optional features contact third parties: the word **translate/define** popup (Google Translate, MyMemory, dictionaryapi.dev) sends only the text you select, and the **Desmos** calculator loads from desmos.com.
+- The bundled Desmos API key is Desmos's public demo key. If you publish this widely, request your own key at desmos.com/api and replace `DKEY` in `index.html`.
+
+## Keyboard shortcuts
+
+`A–D` or `1–4` answer · `←` `→` move · `M` mark for review · `E` eliminate choices
+
+## Notes and limits
+
+- The score estimate is a heuristic. It is not an official SAT score, so use a full Bluebook test as the benchmark.
+- Content is for personal study. Make sure you have the right to redistribute any question material before publishing the site.

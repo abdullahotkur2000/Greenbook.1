@@ -3,13 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Greenbook-style practice</title>
+<title>Greenbook – SAT practice</title>
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="apple-touch-icon" sizes="167x167" href="icon-167.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <meta name="apple-mobile-web-app-title" content="Greenbook">
 <meta name="theme-color" content="#379460">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="description" content="Bluebook-style SAT Reading &amp; Writing and Math practice: timed tests, question library, vocab, analytics. Works offline.">
 <link rel="manifest" href="manifest.webmanifest">
 <script>
@@ -379,9 +381,15 @@ mark.vm1{background:#ffe066;color:#111;border-radius:2px}
 .bkn{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem;border:1px solid var(--line);background:var(--soft);border-radius:.75rem;padding:.75rem 1rem;margin:.75rem 0}.bkn span{flex:1 1 16rem}
 .ss .sd.kb{font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== v3: update bar, score card ===== */
+.updb{position:fixed;left:1rem;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:200;display:flex;gap:.75rem;align-items:center;justify-content:space-between;flex-wrap:wrap;max-width:36rem;margin:0 auto;padding:.75rem 1rem;border-radius:.75rem;background:#1b1b1b;color:#fff;box-shadow:0 6px 24px rgba(0,0,0,.3)}
+.updb button{background:#fff;color:#1b1b1b;border:0;border-radius:62.4375rem;padding:.35rem 1rem;font-weight:600}
+@media print{.updb,.bkn{display:none!important}}
 </style>
 </head>
 <body>
+<noscript><p style="padding:2rem;font:1rem system-ui">Greenbook needs JavaScript to run. Please enable it and reload.</p></noscript>
 <div id='app'></div><div id='calc' hidden><div class='ch'><span class='tabs'><button class='on' data-a='cg'>Graphing</button><button data-a='cs'>Scientific</button></span><span class='dts'>⋮⋮⋮</span><button class='cx' data-a='calc' aria-label='Close'>✕</button></div><div id='dz'><div id='dg'></div><div id='ds' hidden></div></div><div id='nat' hidden><div class='ch'><span><button class='lk' data-a='czi'>+</button><button class='lk' data-a='czo'>-</button><button class='lk' data-a='crs'>Reset</button></span></div><div id='ex'></div><canvas id='gc'></canvas></div></div>
 <script src="data/meta.js"></script>
 <script>
@@ -429,7 +437,7 @@ const BUILT=[{name:'Transitions practice',mins:10,q:T1,b:1},{name:'Mixed skills 
 const L="ABCD",$=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const ST=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
-const SV=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let SVW=0;const SV=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){if(!SVW){SVW=1;setTimeout(()=>{try{window.toast&&toast('Could not save your progress (storage is full or blocked). Export a backup from Settings.')}catch(_){}},0)}}};
 let custom=ST('bb_tests')||[],hist=ST('bb_hist')||[],S={v:'home'},timer,msg='',cf=0,calcOn=0,refOn=0;
 const all=()=>BUILT.concat(custom);
 let UZ=ST("bb_z")||0.9,QZV=(()=>{const o=ST('bb_qz2');if(o&&typeof o==='object')return{r:+o.r||1,m:+o.m||1};return{r:1,m:+ST('bb_qz')||1}})();
@@ -470,7 +478,7 @@ const ft=()=>S.v==="t"
 const modal=()=>S.nav?`<div class="ov np" data-a="close"><div class="md" role="dialog" aria-label="Question navigator"><button class="xc" data-a="close" aria-label="Close">✕</button><h2 style="margin:0 30px">${SEC()} Questions</h2><hr><p class="lg" style="margin:8px 0"><span><svg width="16" height="20" viewBox="0 0 16 20" style="vertical-align:-4px"><path d="M8 1a6 6 0 0 0-6 6c0 4.5 6 11 6 11s6-6.5 6-11a6 6 0 0 0-6-6z" fill="none" stroke="#111" stroke-width="1.8"/><circle cx="8" cy="7" r="2"/></svg> Current</span></p>${legend}<hr>${grid()}<div class="bn" style="justify-content:center"><button class="btn alt" data-a="rev">Go to Review Page</button></div></div></div>`:"";
 function home(){
  const A=act(),X=stats(),h=new Date().getHours(),wk=X.skl.find(k=>k[1][0]<k[1][1]),pct=GOAL?Math.min(100,Math.round(X.today/GOAL*100)):0,Q=qod(),sq=Q&&SOL[Q.id];
- const QS=[['rw','Reading & Writing','10 questions, fresh ones first'],['m','Math','10 questions, fresh ones first'],['miss','Review missed','Retry what you got wrong'],['weak','Weakest skill',wk?esc(wk[0]):'Solve more to find it']];
+ const QS=[['srs','Smart review',srsLabel()],['rw','Reading & Writing','10 questions, fresh ones first'],['m','Math','10 questions, fresh ones first'],['miss','Review missed','Retry what you got wrong'],['weak','Weakest skill',wk?esc(wk[0]):'Solve more to find it']];
  const rec=X.E.slice().sort((p,q)=>q.s.d-p.s.d).slice(0,5),lt=hist[0];
  $("#app").innerHTML=topbar()+`<main class="rs wide"><h1>${h<12?'Good morning':h<18?'Good afternoon':'Good evening'}</h1><p>${new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}</p>
 <div class="sg"><div class="st"><b>${X.E.length}</b><span>Questions solved</span></div><div class="st"><b>${X.E.length?Math.round(X.C/X.E.length*100)+'%':'–'}</b><span>Accuracy</span></div><div class="st"><b>${X.st}</b><span>Day streak</span></div><div class="st"><b>${hist.length}</b><span>Tests finished</span></div></div>
@@ -493,7 +501,7 @@ function anV(){
  const X=stats(),dd=['E','M','H'].map(d=>{const a=X.E.filter(x=>x.it.f===d);return[d,a.filter(x=>x.s.r).length,a.length]});
  $("#app").innerHTML=topbar()+`<main class="rs wide"><h1>Analyze</h1><div class="sg"><div class="st"><b>${X.E.length}</b><span>Questions solved</span></div><div class="st"><b>${X.E.length?Math.round(X.C/X.E.length*100)+'%':'–'}</b><span>Accuracy</span></div><div class="st"><b>${X.st}</b><span>Day streak</span></div><div class="st"><b>${X.E.length?fmt(Math.round(X.E.reduce((a,x)=>a+x.s.t,0)/X.E.length)):'–'}</b><span>Avg time per question</span></div></div>
 <div class="row"><button class="btn alt sm" data-a="sol">Open solved questions</button></div>
-<h2>By skill</h2>${X.skl.length?`<div class="cd" style="padding:1rem 1.5rem">${X.skl.map(([t,[r,m]])=>`<div class="br wk"><span title="${esc(t)}">${esc(t)}</span><div class="tr"><i style="width:${r/m*100}%"></i></div><b>${r}/${m}</b></div>`).join('')}</div>`:'<p>Solve questions in the Library to see your skills here.</p>'}
+${scoreCard(X)}<h2>By skill</h2>${X.skl.length?`<div class="cd" style="padding:1rem 1.5rem">${X.skl.map(([t,[r,m]])=>`<div class="br wk"><span title="${esc(t)}">${esc(t)}</span><div class="tr"><i style="width:${r/m*100}%"></i></div><b>${r}/${m}</b></div>`).join('')}</div>`:'<p>Solve questions in the Library to see your skills here.</p>'}
 <h2>By difficulty</h2>${dd.some(x=>x[2])?`<div class="cd" style="padding:1rem 1.5rem">${dd.map(([d,r,m])=>m?`<div class="br wk"><span>${DFN[d]}</span><div class="tr"><i style="width:${r/m*100}%"></i></div><b>${r}/${m}</b></div>`:'').join('')}</div>`:'<p>No data yet.</p>'}
 <h2>Past test results</h2>${hist.length?hbar(hist.slice(0,20).map(h=>h.d))+hist.slice(0,20).map((h,i)=>`<p>${hck(h)}${h.q?`<button class="lk" data-a="open" data-k="${i}">View analysis</button> `:''}${new Date(h.d).toLocaleDateString()} · ${esc(h.n)} · <b>${h.s}/${h.N}</b> (${h.p}%)</p>`).join("")+'<button class="btn alt" data-a="clr">Clear history</button>':"<p>No tests finished yet.</p>"}</main>`;$('#app').insertAdjacentHTML('beforeend',extras())}
 function results(){if(S.ld){$("#app").innerHTML=topbar()+'<main class="rs wide"><h1>Loading your test…</h1></main>';return}
@@ -718,16 +726,24 @@ const HAVE=typeof QB_META!=='undefined';
 const ANSFIX={"d1b66ae6":["1.5","3/2"],"e62cfe5f":["2.6"],"ee2f611f":["28"],"fdee0fbf":["74"],"9c7741c6":["3"],"f09097b1":["22.4"],"c362c210":["1.5"],"c5082ce3":["30"],"d7bf55e1":["180"],"4fe4fd7c":["3500"],"4f669597":["1.2"],"e8f9e117":["20"],"466b87e3":[".5","1/2"],"0366d965":["30"],"4f7981a0":["24"],"cb58833c":["1.25"],"0d1dca87":["23"],"e53870b6":["5"],"a1fd2304":["1.5"],"b544a348":["7"],"b75f7812":["4"],"8a6de407":["2"],"40c09d66":["7/6","1.166","1.167"],"f2f3fa00":["5"],"fcdf87b7":["0","3"],"6e02cd78":["1"],"a4f61d75":["7","8","13"],"97e50fa2":["2","8"],"58dcc59f":["13"],"f237ccfc":["32"],"a391ed22":["2.5","5/2"],"364a2d25":["8","9"],"100030d9":["2.5"],"87a3de81":["3"],"1697ffcf":["5"],"911c415b":["6632"],"16de54c7":["4"],"9f2ecade":["210"],"43926bd9":["8"],"f11ffa93":["117"],"65c49824":["8"],"8e528129":["4.44"],"0231050d":["75"],"d4413871":["8"],"fea831fc":["25.4"],"07f2829b":["1.3"],"3638f413":["30"],"585de39a":["42"],"d0430601":["285"],"881ef5f5":["0"],"8156d446":["480"],"8193e8cd":[".2","1/5"],"54d93874":["2.6"],"9ee22c16":["3540"],"94237701":["1"],"f88f27e5":["97"],"947a3cde":["30"],"ec5d4823":["360"],"bd87bc09":["24"],"ab176ad6":["11"],"55bb437a":["6"],"8e7689e0":["4"],"eeb4143c":["10/3","3.333","3.75","15/4","25/6","4.166","4.167"],"6933b3d9":["0"],"1c3d613c":["20"],"fb58c0db":[".1666",".1667","1/6"],"13d9a1c3":["4"],"dba6a25a":["30"],"6a3fbec3":["4.5"],"25da87f8":["12"]};
 if(HAVE)QB_META.forEach(x=>{const f=ANSFIX[x.id];if(f&&(!x.a||!x.a.length))x.a=f});
 let UQ=ST('gb_uq')||[],SOL=ST('gb_sol')||{},LB=LB0(),P=null,PT,BG={t:'',j:'',m:'',err:'',name:''};
+/* Smart review: questions you miss come back after 1, 3, 7, 14 and 30 days (Leitner-style). */
+const SRSI=[1,3,7,14,30];let SRS=ST('gb_srs')||{};
+(function(){let ch=0;Object.entries(SOL).forEach(([id,x])=>{if(x&&!x.r&&!SRS[id]){SRS[id]={b:0,nx:(x.d||0)+864e5};ch=1}});if(ch)SV('gb_srs',SRS)})();
+function srsUp(id,r,D){const x=SRS[id];if(!r){SRS[id]={b:0,nx:D+864e5};return}if(!x||x.nx>D)return;if(x.b+1>=SRSI.length){delete SRS[id];return}SRS[id]={b:x.b+1,nx:D+SRSI[x.b+1]*864e5}}
+const srsDue=()=>Object.entries(SRS).filter(([,x])=>x.nx<=Date.now()).sort((a,b)=>a[1].nx-b[1].nx).map(([id])=>byId(id)).filter(x=>x&&x.v);
+const srsLabel=()=>{const n=srsDue().length;return n?n+' due · spaced repetition':'Nothing due. Nice work'};
 const DFN={E:'Easy',M:'Medium',H:'Hard'},PG=25,TS={rw:'Reading and Writing',m:'Math'};
 const BUILTIN_Q=[{"id": "bb8rw313", "s": "rw", "d": "Information and Ideas", "k": "Inferences", "f": "H", "v": 1, "t": "mc", "a": 1, "u": 1, "data": {"p": "Some economists have attributed the increasing adoption of automation technology by firms in the United States in part to the productivity gains firms can achieve by automating tasks previously requiring paid labor. Daron Acemoglu et al. recently complicated this account by showing not only that automation’s productivity gains are often unremarkable, but that there is a disparity in the US tax code between automation technology and the labor it is nominally equivalent to: the tax code classifies automation-related technology as a depreciating asset, meaning that capital expenditures on that technology can reduce a firm’s tax burden relative to its tax burden if equivalent expenditures were labor costs. Together, these findings suggest that ______", "st": "Which choice most logically completes the text?", "c": ["the explanation that some economists have offered for US firms’ increasing adoption of automation technology may be based on an overestimation of the tax benefits and productivity gains associated with that technology.", "US firms’ increasing adoption of automation technology may be driven more by the fact that the government indirectly incentivizes firms to adopt that technology than by the ongoing benefits that the technology has for firms’ outputs.", "changes to the US tax code that result in capital expenditures on automation technology being treated the same as expenditures on labor costs would likely have little effect on firms’ productivity but may encourage further adoption of that technology.", "US firms have actually … (the rest of this choice was cut off in the screenshot)"], "e": "Choice B is the best answer. The productivity gains from automation are often unremarkable, yet the tax code lets firms lower their tax burden by spending on automation instead of labor. Together this suggests the tax treatment, a government incentive, may drive adoption more than the technology’s benefits do."}}, {"id": "bb10rw324", "s": "rw", "d": "Expression of Ideas", "k": "Rhetorical Synthesis", "f": "H", "v": 1, "t": "mc", "a": 3, "u": 1, "data": {"p": "While researching a topic, a student has taken the following notes:\n\n• Puntius javanicus is a species of commercially raised fish.\n\n• Researchers in Indonesia recently found that adding pineapple extract to fish food increased both the feed utilization efficiency and the growth rate of P. javanicus.\n\n• Adding the pineapple extract did not affect total food consumption.\n\n• The researchers thus determined that the increased growth rate resulted from the increased feed utilization efficiency.\n\n• The enzyme bromelain in pineapple extract enhances the hydrolysis of ingested proteins.\n\n• This allows the fish to more readily absorb them.", "st": "The student wants to explain how pineapple extract increased the growth rate of P. javanicus. Which choice most effectively uses relevant information from the notes to accomplish this goal?", "c": ["Researchers in Indonesia recently found that adding pineapple extract to fish food increased the growth rate of P. javanicus.", "An enzyme in pineapple extract, bromelain increased the growth rate of P. javanicus by enhancing the hydrolysis of ingested proteins, in turn affecting the fish’s total food consumption.", "According to the researchers, the growth rate of P. javanicus was affected not by food consumption but by feed utilization efficiency.", "The enzyme bromelain enhanced P. javanicus’s absorption of ingested proteins, increasing the growth rate of fish fed pineapple extract."], "e": "Choice D is the best answer. It explains how the extract works: bromelain improves the breakdown of ingested proteins, so the fish absorb them more readily, which raised their growth rate. Choice A only states the result, B wrongly says food consumption was affected, and C does not mention the extract’s mechanism."}}];
-const ALLQ=()=>(HAVE?QB_META:[]).concat(BUILTIN_Q,UQ);
-const byId=id=>ALLQ().find(x=>x.id===id);
-const chunkOf=it=>Math.floor(QB_META.indexOf(it)/50);
+let _A=null,_AU=null,_AN=-1,_BI=null,_MI=null;
+function _build(){if(_A&&_AU===UQ&&_AN===UQ.length)return;_A=(HAVE?QB_META:[]).concat(BUILTIN_Q,UQ);_AU=UQ;_AN=UQ.length;_BI=new Map();_A.forEach(x=>{if(!_BI.has(x.id))_BI.set(x.id,x)});if(!_MI){_MI=new Map();if(HAVE)QB_META.forEach((x,i)=>_MI.set(x.id,i))}}
+const ALLQ=()=>{_build();return _A};
+const byId=id=>{_build();return _BI.get(id)};
+const chunkOf=it=>{_build();const i=_MI.get(it.id);return Math.floor((i===undefined?QB_META.indexOf(it):i)/50)};
 function getQ(it){if(it.u)return Promise.resolve(it.data);const n=chunkOf(it);
  const pick=()=>QB.ld[n][it.id];if(QB.ld[n])return Promise.resolve(pick());
  return new Promise((ok,no)=>{(QB.cb[n]=QB.cb[n]||[]).push(()=>ok(pick()));if(QB.cb[n].length>1)return;const s=document.createElement('script');s.src='data/c'+n+'.js';s.onerror=()=>no(new Error('Could not load data/c'+n+'.js. Keep the data folder next to index.html.'));document.head.appendChild(s)})}
 const iw=w=>Math.round(w/110*96*1.3);
-const img=(b,w)=>`<img class="mi" alt="" src="data:image/png;base64,${b}" style="width:min(calc(${(w*0.1025).toFixed(2)}rem*var(--qz,1)),calc(${(w/576*94).toFixed(2)}cqw*var(--qz,1)))">`;
+const img=(b,w)=>`<img class="mi" alt="" src="data:image/${String(b).startsWith('UklGR')?'webp':'png'};base64,${b}" style="width:min(calc(${(w*0.1025).toFixed(2)}rem*var(--qz,1)),calc(${(w/576*94).toFixed(2)}cqw*var(--qz,1)))">`;
 const bars=f=>`<span class="db d${'EMH'.indexOf(f)+1}" title="${DFN[f]}"><i></i><i></i><i></i></span>`;
 const para=s=>String(s||'').split(/\n\n/).map(p=>`<p>${esc(p)}</p>`).join('');
 const uniq=a=>[...new Set(a)].sort();
@@ -822,7 +838,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t
  else if(a==='gq')openQ(LB.list,k);
  else if(a==='sq')openQ(LB.sl,k);
  else if(a==='sf')LB.sf=['a','c','w'][k];
- else if(a==='sclr'){if(confirm('Reset all solved questions?')){SOL={};SV('gb_sol',SOL)}}
+ else if(a==='sclr'){if(confirm('Reset all solved questions?')){SOL={};SV('gb_sol',SOL);SRS={};SV('gb_srs',SRS)}}
  else if(a==='gpick'&&P&&!P.done)P.sel=P.sel===k?-1:k;
  else if(a==='gcheck'){check()}
  else if(a==='gself'&&P)save(!!k)
@@ -846,13 +862,19 @@ function stats(){const E=Object.entries(SOL).map(([id,s])=>({it:byId(id),s})).fi
  const ds=new Set(E.map(x=>day(x.s.d))),t0=day(Date.now());let st=0,c=ds.has(t0)?t0:prev(t0);while(ds.has(c)){st++;c=prev(c)}
  const sk={};E.forEach(x=>{const a=sk[x.it.k]=sk[x.it.k]||[0,0];a[1]++;if(x.s.r)a[0]++});
  return{E,C,st,today:E.filter(x=>day(x.s.d)===t0).length,skl:Object.entries(sk).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]||b[1][1]-a[1][1])}}
+function scoreCard(X){
+ const W={E:1,M:1.6,H:2.3},NEED=20,r10=v=>Math.max(200,Math.min(800,Math.round(v/10)*10));
+ const est=sec=>{const a=X.E.filter(x=>x.it.s===sec);if(a.length<NEED)return{n:a.length};let w=0,g=0;a.forEach(x=>{const k=W[x.it.f]||1.6;w+=k;if(x.s.r)g+=k});
+  const mid=200+600*Math.min(1,Math.max(0,(g/w-.2)/.75)),mg=Math.round(Math.min(120,Math.max(20,260/Math.sqrt(a.length)))/10)*10;return{n:a.length,lo:r10(mid-mg),hi:r10(mid+mg)}};
+ const R=est('rw'),M=est('m'),row=(t,e)=>`<div class="st"><b>${e.lo?e.lo+'–'+e.hi:'–'}</b><span>${t}${e.lo?'':' · solve '+(NEED-e.n)+' more'}</span></div>`;
+ return `<h2>Estimated score</h2><div class="sg">${row('Reading &amp; Writing',R)}${row('Math',M)}<div class="st"><b>${R.lo&&M.lo?(R.lo+M.lo)+'–'+(R.hi+M.hi):'–'}</b><span>Total estimate</span></div></div><p class="hint">A rough range from your latest answer to each Library question, weighted by difficulty. It is not an official score. Confirm it with a full-length Bluebook test.</p>`}
 function qod(){const A=act();return A.length?A[Math.floor(Date.now()/864e5)%A.length]:null}
-function qpool(q){const A=act(),X=stats();
+function qpool(q){if(q==='srs')return srsDue();const A=act(),X=stats();
  if(q==='qod'){const x=qod();return x?[x]:[]}
  if(q==='miss')return X.E.filter(x=>!x.s.r).map(x=>x.it);
  if(q==='weak'){const w=X.skl.find(k=>k[1][0]<k[1][1]);return w?A.filter(x=>x.k===w[0]):[]}
  const u=A.filter(x=>x.s===q&&!SOL[x.id]);return u.length?u:A.filter(x=>x.s===q)}
-const quick=q=>q==='qod'?qpool(q):shf(qpool(q)).slice(0,10);
+const quick=q=>q==='qod'?qpool(q):q==='srs'?qpool(q).slice(0,10):shf(qpool(q)).slice(0,10);
 document.addEventListener('click',e=>{if(SETO&&!e.target.closest('.br2')){SETO=0;render()}if(LB.o&&!e.target.closest('.ms')){LB.o='';if(S.v==='lib')render()}});
 /* ===== Adaptive full-length generator ===== */
 /* Research notes: Math Module 1 averages ~8 easy / 9 medium / 5 hard (of 22); harder Module 2 ~3/6/13; easier Module 2 ~15/5/2
@@ -909,7 +931,7 @@ async function genFull(mode){if(!HAVE||pool().length<60)throw new Error((GRM&&HA
  if(rw){mods.push({name:'Reading and Writing: Module 1',sec:'Section 1, Module 1: Reading and Writing',math:0,mins:32,q:await buildMod('rw1',used),key:'rw1'},{name:'Reading and Writing: Module 2',sec:'Section 1, Module 2: Reading and Writing',math:0,mins:32,q:null,key:'rw2'})}
  if(m){mods.push({name:'Math: Module 1',sec:'Section 2, Module 1: Math',math:1,mins:35,q:await buildMod('m1',used),key:'m1'},{name:'Math: Module 2',sec:'Section 2, Module 2: Math',math:1,mins:35,q:null,key:'m2'})}
  return{name:'Practice Test · '+new Date().toLocaleDateString(),mins:mods.reduce((a,x)=>a+x.mins,0),full:1,adp:1,math:0,q:[],mods,used}}
-let GB='',GRM=ST('bb_grm')===0?0:1,TH=ST('bb_theme')||{d:0,c:'#1f9456'};const pool=()=>GRM?ALLQ().filter(x=>!x.v):ALLQ();
+let GB='',GRM=ST('bb_grm')===0?0:1,TH=ST('bb_theme')||{d:(window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches)?1:0,c:'#1f9456'};const pool=()=>GRM?ALLQ().filter(x=>!x.v):ALLQ();
 const ACC=[['Green','#1f9456'],['Bluebook blue','#1a5fd0'],['Teal','#0f8b8d'],['Purple','#7040c9'],['Orange','#c25a0a'],['Rose','#c8365f']];
 function applyTheme(){const r=document.documentElement;r.dataset.theme=TH.d?'dark':'light';r.style.setProperty('--b2',TH.c)}
 applyTheme();
@@ -971,7 +993,7 @@ function delHist(){let ch=0;const ids=HX.sel;
   if(h.pv){Object.keys(h.pv).forEach(id=>{const c=SOL[id];if(c&&c.d===h.sd){if(h.pv[id])SOL[id]=h.pv[id];else delete SOL[id];ch=1}})}
   else if(h.q){h.q.forEach(x=>{if(!x||!x.id)return;const c=SOL[x.id];if(c&&c.d<=h.d+50&&c.d>=h.d-5000){delete SOL[x.id];ch=1}})}});
  hist=hist.filter(h=>!ids.has(h.d));SV('bb_hist',hist);if(ch)SV('gb_sol',SOL);HX={on:0,sel:new Set()}}
-function recSol(){let ch=0;const D=Date.now(),pv={};S.q.forEach((x,k)=>{if(!x.lib||S.a[k]===-1||S.a[k]==='')return;const o=SOL[x.id];if(!(x.id in pv))pv[x.id]=o||0;SOL[x.id]={r:okq(x,S.a[k])?1:0,a:S.a[k],t:S.tt[k],d:D,n:(o?o.n:0)+1};ch=1});if(ch)SV('gb_sol',SOL);return{D,pv}}
+function recSol(){let ch=0;const D=Date.now(),pv={};S.q.forEach((x,k)=>{if(!x.lib||S.a[k]===-1||S.a[k]==='')return;const o=SOL[x.id];if(!(x.id in pv))pv[x.id]=o||0;const rr=okq(x,S.a[k])?1:0;srsUp(x.id,rr,D);SOL[x.id]={r:rr,a:S.a[k],t:S.tt[k],d:D,n:(o?o.n:0)+1};ch=1});if(ch){SV('gb_sol',SOL);SV('gb_srs',SRS)}return{D,pv}}
 const qtx=x=>x.lib?(x._m?(x.qi?img(x.qi,x.qw):`<p class="ps">${esc(x.p)}</p>`):`<div class="ps">${para(x.p).replace(/___+/,'<span class="blank"></span>')}</div>`):`<p class="ps">${(x._m||S.T.math)?esc(x.p):blank(x.p)}</p>`;
 const ch=(x,j)=>x.c&&x.c[j]!==undefined?L[j]+". "+(x.cw?img(x.c[j],x.cw[j]):esc(x.c[j])):'–';
 const rat=x=>x.lib?(x.ri?img(x.ri,x.rw):para(x.e)):`<p>${esc(x.e||"")}</p>`;
@@ -1139,15 +1161,15 @@ function importBackup(){const i=document.createElement('input');i.type='file';i.
   catch(e){try{KEYS().forEach(k=>localStorage.removeItem(k));Object.keys(old).forEach(k=>localStorage.setItem(k,old[k]))}catch(_){}toast(e.message||'Could not read that file.')}};r.readAsText(f)};i.click()}
 async function saveOffline(full){
  if(!SW||!window.caches){toast('Offline saving needs the hosted (https) version of the site.');return}
- try{const est=navigator.storage&&navigator.storage.estimate?await navigator.storage.estimate():null;if(est&&est.quota&&est.quota-est.usage<(full?190:30)*1048576){toast('Not enough free storage on this device.');return}}catch(e){}
- if(full&&!confirm('Math questions include figures and take about 125 MB. Download now? Wi-Fi is recommended.'))return;
- const c=await caches.open('gb-data-v1'),a=full?41:0,b=full?82:40,q=[];for(let i=a;i<=b;i++)q.push('data/c'+i+'.js');let n=0,bad=0;const tot=q.length;
+ try{const est=navigator.storage&&navigator.storage.estimate?await navigator.storage.estimate():null;if(est&&est.quota&&est.quota-est.usage<(full?150:30)*1048576){toast('Not enough free storage on this device.');return}}catch(e){}
+ if(full&&!confirm('Math questions include figures and take about 105 MB. Download now? Wi-Fi is recommended.'))return;
+ const lastC=Math.ceil(QB_META.length/50)-1,fm=Math.floor(QB_META.findIndex(x=>x.s==='m')/50),c=await caches.open('gb-data-v1'),a=full?fm+1:0,b=full?lastC:fm,q=[];for(let i=a;i<=b;i++)q.push('data/c'+i+'.js');let n=0,bad=0;const tot=q.length;
  const w=async()=>{while(q.length){const u=q.shift();try{if(!(await c.match(u))){const r=await fetch(u);if(!r.ok)throw 0;await c.put(u,r)}}catch(e){bad++}n++;toast('Saving for offline… '+n+'/'+tot,1)}};
  await Promise.all([w(),w(),w()]);toast(bad?bad+' files failed. Try again on a stable connection.':(full?'Math questions saved for offline use.':'Reading & Writing questions saved for offline use.'));
  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}
 window.bkSec=()=>{const last=+localStorage.getItem('gb_bkat')||0;
  return `<section class="ss"><div class="sh"><span class="sl">Your data</span></div><p class="sd">Progress is stored only in this browser. Save a backup file to move it to another device or recover it.</p><div class="row" style="gap:.5rem;margin:.25rem 0"><button class="btn alt sm" data-a="bkx">Export backup</button><button class="btn alt sm" data-a="bki">Import backup</button></div><p class="sd">${last?'Last backup: '+new Date(last).toLocaleDateString():'No backup yet.'}</p></section>`+
- `<section class="ss"><div class="sh"><span class="sl">Offline</span></div>${SW?`<p class="sd">Save questions on this device so practice works without internet.</p><div class="row" style="gap:.5rem;margin:.25rem 0"><button class="btn alt sm" data-a="ofl">Reading &amp; Writing (~6 MB)</button><button class="btn alt sm" data-a="ofl2">Math (~125 MB)</button></div>`:'<p class="sd">Offline mode works on the hosted (https) version of the site.</p>'}</section>`+
+ `<section class="ss"><div class="sh"><span class="sl">Offline</span></div>${SW?`<p class="sd">Save questions on this device so practice works without internet.</p><div class="row" style="gap:.5rem;margin:.25rem 0"><button class="btn alt sm" data-a="ofl">Reading &amp; Writing (~6 MB)</button><button class="btn alt sm" data-a="ofl2">Math (~105 MB)</button></div>`:'<p class="sd">Offline mode works on the hosted (https) version of the site.</p>'}</section>`+
  `<section class="ss"><div class="sh"><span class="sl">Keyboard</span></div><p class="sd kb">A–D or 1–4 answer · ← → move · M mark · E eliminate</p></section>`};
 window.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a;
  if(a==='bkx')exportBackup();else if(a==='bki')importBackup();else if(a==='ofl')saveOffline(0);else if(a==='ofl2')saveOffline(1);
@@ -1165,7 +1187,15 @@ addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.repeat)retur
  else if(k==='arrowright'&&S.v!=='lq')go('[data-a="next"]');else if(k==='arrowleft'&&S.v!=='lq')go('[data-a="back"]');
  else if(k==='m'&&S.v==='t')go('[data-a="mark"]');else if(k==='e'&&S.v!=='v')go('[data-a="elim"]')});
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-if(SW)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if(SW)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(reg=>{
+ let had=!!navigator.serviceWorker.controller,rl=0;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl){rl=1;location.reload()}had=true});
+ const ask=w=>{if(!w||document.getElementById('updb'))return;const b=document.createElement('div');b.className='updb';b.id='updb';b.setAttribute('role','status');
+  b.innerHTML='<span><b>Update ready.</b> A new version of Greenbook is available.</span><button type="button">Reload</button>';
+  b.querySelector('button').onclick=()=>{if((S.v==='t'||S.v==='v')&&!confirm('A test is in progress. Reloading will lose unsaved answers. Reload anyway?'))return;w.postMessage('skip')};document.body.appendChild(b)};
+ if(reg.waiting&&navigator.serviceWorker.controller)ask(reg.waiting);
+ reg.addEventListener('updatefound',()=>{const n=reg.installing;if(n)n.addEventListener('statechange',()=>{if(n.state==='installed'&&navigator.serviceWorker.controller)ask(n)})});
+ setInterval(()=>reg.update().catch(()=>{}),36e5)}).catch(()=>{}));
 window.GBX={exportBackup,importBackup,saveOffline};
 })();
 </script>

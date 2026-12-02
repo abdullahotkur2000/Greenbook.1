@@ -1,0 +1,68 @@
+{
+ "name": "Greenbook – SAT practice",
+ "short_name": "Greenbook",
+ "description": "Bluebook-style SAT practice that works offline.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#379460",
+ "icons": [
+  {
+   "src": "apple-touch-icon.png",
+   "sizes": "180x180",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-167.png",
+   "sizes": "167x167",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ],
+ "id": "./",
+ "lang": "en",
+ "orientation": "any",
+ "categories": [
+  "education"
+ ],
+ "shortcuts": [
+  {
+   "name": "Question Library",
+   "url": "./#lib",
+   "icons": [
+    {
+     "src": "icon-167.png",
+     "sizes": "167x167"
+    }
+   ]
+  },
+  {
+   "name": "Vocab",
+   "url": "./#voc",
+   "icons": [
+    {
+     "src": "icon-167.png",
+     "sizes": "167x167"
+    }
+   ]
+  },
+  {
+   "name": "My Tests",
+   "url": "./#mt",
+   "icons": [
+    {
+     "src": "icon-167.png",
+     "sizes": "167x167"
+    }
+   ]
+  }
+ ]
+}
