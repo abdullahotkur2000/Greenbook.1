@@ -8,6 +8,17 @@ A free, offline-capable, Bluebook-style practice app for the digital SAT. It run
 - **Vocab notebook** with spaced repetition, built from words you highlight while solving
 - **Installable PWA** that works offline once questions are saved to the device
 
+## What's new in v4.5
+
+| Area | Change |
+| --- | --- |
+| **Generated tests closer to the real SAT** | Each module now draws its domain counts from College Board's test specs instead of copying one fixed sequence. R&W uses Craft and Structure 6–8, Information and Ideas 6–7, Standard English Conventions 6–8 and Expression of Ideas 4–6 per module. Math uses Algebra 7–8, Advanced Math 7–8, Problem-Solving and Data Analysis 3–4 and Geometry and Trigonometry 3–4. Every test has a different mix. |
+| **Grid-in share** | Each Math module has 5–6 student-produced response questions (about 25%, as on the real test), placed anywhere after the first question. |
+| **Real ordering** | R&W keeps the real domain order and gets harder inside each domain, with Boundaries and Form/Structure/Sense mixed together. Math mixes domains and gets harder through the module. The question picker prefers the right skill, then the right type, then the right domain, then the closest difficulty, then questions you haven't solved. |
+| **Score simulator** (new) | Each "Study next" skill shows **≈ +N pts**: how much your estimate would rise if that skill reached 88%. The list is sorted by that number. |
+| **Fastest path to target** (new) | With a target score set, the Test-day plan chooses, one step at a time, the skill that adds the most points, and shows the score after each step. |
+| **Bug: Smart review skipped test misses** | Smart review only showed "active" questions. Generated tests use non-active questions by default, so test mistakes never came back for review. They now do. |
+
 ## What's new in v4.4
 
 | Area | Change |
