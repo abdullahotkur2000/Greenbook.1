@@ -386,6 +386,56 @@ mark.vm1{background:#ffe066;color:#111;border-radius:2px}
 .updb{position:fixed;left:1rem;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:200;display:flex;gap:.75rem;align-items:center;justify-content:space-between;flex-wrap:wrap;max-width:36rem;margin:0 auto;padding:.75rem 1rem;border-radius:.75rem;background:#1b1b1b;color:#fff;box-shadow:0 6px 24px rgba(0,0,0,.3)}
 .updb button{background:#fff;color:#1b1b1b;border:0;border-radius:62.4375rem;padding:.35rem 1rem;font-weight:600}
 @media print{.updb,.bkn{display:none!important}}
+.an-hd{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.an-tabs{display:flex;gap:.375rem;flex-wrap:wrap;margin:.25rem 0 .5rem}
+.an-tabs button{border:2px solid var(--line);background:var(--card,#fff);color:var(--fg);border-radius:62rem;padding:.35rem .95rem;font:inherit;font-weight:600;cursor:pointer}
+.an-tabs button.on{background:var(--b2);border-color:var(--b2);color:#fff}
+.an .st{background:var(--card,#fff)}
+.an-card{background:var(--card,#fff);border:1px solid var(--line);border-radius:1rem;padding:1rem 1.25rem;margin:0 0 1rem;min-width:0}
+.an-card h3{margin:0 0 .6rem;font-size:1.0625rem}
+.an-g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:0 1rem}
+.an-d{font-size:.8rem;font-weight:700;margin-left:.4rem;vertical-align:middle}.an-d.up{color:var(--ok)}.an-d.dn{color:var(--bad)}
+.an-sr{display:flex;justify-content:space-between;align-items:baseline;margin-top:.5rem}.an-sr b{font-size:1.35rem;color:var(--b2);font-variant-numeric:tabular-nums}
+.an-tot{border-top:1px solid var(--line);margin-top:.75rem;padding-top:.25rem}
+.an-scale{position:relative;height:.6rem;border-radius:62rem;background:var(--soft);margin:.4rem 0 .2rem}
+.an-scale i{position:absolute;top:0;bottom:0;border-radius:62rem;background:var(--b2)}
+.an-scale b{position:absolute;top:-.3rem;width:3px;margin-left:-1px;height:1.2rem;background:var(--bad);border-radius:2px}
+.an-scale b::after{content:attr(data-l);position:absolute;bottom:1.25rem;left:50%;transform:translateX(-50%);font-size:.7rem;font-weight:700;color:var(--bad);white-space:nowrap}
+.an-tot .an-scale{margin-top:1.3rem}
+.an-ax{display:flex;justify-content:space-between;align-items:center;font-size:.75rem;color:var(--mut)}
+.an-big{font-size:1.05rem;margin:.25rem 0}.an-big b{font-size:2rem;color:var(--b2);margin-right:.25rem}
+.an-tips{margin:.25rem 0 .5rem;padding-left:1.2rem;font-size:.9rem}.an-tips li{margin:.2rem 0}
+.an-plan label{display:flex;flex-direction:column;font-size:.8rem;color:var(--mut);gap:.2rem}
+.an-plan input{font:inherit;color:var(--fg);padding:.35rem .5rem;border:2px solid var(--line);border-radius:.5rem;background:var(--card,#fff);width:9.5rem}
+.an-pri{display:grid;grid-template-columns:1.25rem 1fr auto;gap:.75rem;align-items:center;padding:.55rem 0;border-top:1px solid var(--line)}
+.an-pri .n{font-weight:800;color:var(--b2);text-align:center}.an-pri small{display:block;color:var(--mut);font-size:.8rem}
+.an-ml{display:grid;gap:.5rem}.an-ml>div{display:grid;grid-template-columns:2.75rem 1fr auto;align-items:center;gap:.6rem;font-size:.875rem}
+.an-ml b{font-size:1.4rem;text-align:right;color:var(--b2);font-variant-numeric:tabular-nums}.an-ml span{color:var(--mut)}
+.an-q{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}.an-q div{border-radius:.75rem;padding:.55rem .8rem;font-size:.85rem;color:var(--mut)}
+.an-q b{display:block;font-size:1.4rem;color:var(--fg)}
+.an-q .qa{background:color-mix(in srgb,var(--ok) 16%,transparent)}.an-q .qb{background:color-mix(in srgb,var(--ok) 7%,transparent)}
+.an-q .qc{background:color-mix(in srgb,var(--bad) 15%,transparent)}.an-q .qd{background:color-mix(in srgb,#e0a21a 16%,transparent)}
+.an-ft{display:flex;gap:1rem;flex-wrap:wrap;font-size:.85rem;color:var(--mut)}.an-ft b{color:var(--fg)}
+.an-ch{width:100%;height:auto;display:block}.an-ch text{fill:var(--mut);font-size:11px;font-family:inherit}
+.hm{display:grid;grid-template-rows:repeat(7,.95rem);grid-auto-flow:column;grid-auto-columns:.95rem;gap:3px;overflow-x:auto;padding:.15rem 0 .4rem}
+.hm i,.hm-k i{border-radius:3px;background:color-mix(in srgb,var(--fg) 9%,transparent);display:block}.hm-k i{height:.7rem}.hm i.fut{visibility:hidden}
+.hm-k{display:flex;align-items:center;gap:3px}.hm-k i{width:.7rem;display:inline-block}
+.hm .l1,.hm-k .l1{background:color-mix(in srgb,var(--b2) 32%,transparent)}.hm .l2,.hm-k .l2{background:color-mix(in srgb,var(--b2) 55%,transparent)}
+.hm .l3,.hm-k .l3{background:color-mix(in srgb,var(--b2) 78%,transparent)}.hm .l4,.hm-k .l4{background:var(--b2)}
+.an-tbl{width:100%;border-collapse:collapse;font-size:.85rem}
+.an-tbl th{font-size:.75rem;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.an-tbl th,.an-tbl td{padding:.35rem .4rem;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+.an-tbl th:first-child,.an-tbl td:first-child{text-align:left;white-space:normal;min-width:11rem}
+.an-tbl tr.dm td{background:var(--soft);font-weight:700}.an-tbl tr.dm small{font-weight:400;color:var(--mut)}
+.an-tbl td:last-child{text-align:left}
+.hc{display:inline-block;min-width:2.6rem;padding:.1rem .4rem;border-radius:.375rem;font-weight:600;font-variant-numeric:tabular-nums;font-size:.8rem}
+.hc.h0{background:color-mix(in srgb,var(--bad) 26%,transparent)}.hc.h1{background:color-mix(in srgb,#e0a21a 30%,transparent)}
+.hc.h2{background:color-mix(in srgb,var(--ok) 20%,transparent)}.hc.h3{background:color-mix(in srgb,var(--ok) 42%,transparent)}.hc.hx{color:var(--mut)}
+.lv{display:inline-block;font-size:.72rem;font-weight:700;padding:.1rem .5rem;border-radius:62rem;background:var(--soft);color:var(--mut)}
+.lv.m1{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}.lv.m2{background:color-mix(in srgb,#e0a21a 22%,transparent);color:#9a6700}
+.lv.m3{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+html[data-theme=dark] .lv.m2{color:#f0c36b}
+@media (max-width:560px){.an-ml>div{grid-template-columns:2.25rem 1fr}.an-ml .btn{grid-column:2;justify-self:start}.an-pri{grid-template-columns:1.25rem 1fr}.an-pri .btn{grid-column:2;justify-self:start}}
 </style>
 </head>
 <body>
@@ -497,13 +547,93 @@ ${GB?`<p class="hint">${esc(GB)}</p>`:msg?`<p class="er2">${esc(msg)}</p>`:''}
 ${H.length?`<h2>Recent full tests</h2>${hbar(H.map(([h])=>h.d))}<div class="cd lst">${H.map(([h,i])=>`<div class="lr" style="grid-template-columns:${HX.on?'auto ':''}1fr auto">${hck(h)}<span class="sk"><b>${esc(h.n)}</b><small>${h.ms.map(m=>esc(m.n.replace('Reading and Writing','R&W'))+' '+m.c+'/'+m.k).join(' · ')}</small></span><button class="btn alt sm" data-a="open" data-k="${i}">${h.s}/${h.N} · Analysis</button></div>`).join('')}</div><p><small class="hint">Every answer from a full test also counts in Solved Questions and Analyze.</small></p>`:''}
 ${fxCards()}<h2>Practice sets</h2><div class="hg">${all().map((T,i)=>`<div class="cd"><h2>${esc(T.name)}</h2><p>${T.q.length} questions${T.mods?" · "+T.mods.length+" modules":""}</p><div class="row"><label>Minutes <input type="number" id="mn${i}" min="1" max="300" step="1" value="${T.mins}"></label><label class="ckl"><input type="checkbox" id="un${i}"> No timer</label><button class="btn sm" data-a="start" data-k="${i}">Start</button>${T.b?"":`<button class="btn alt sm" data-a="del" data-k="${i-BUILT.length}">Delete</button>`}</div></div>`).join("")}</div>
 <details><summary>Create your own tests</summary><div class="row"><button class="btn alt" data-a="build">Build a full-length test from files</button></div><p>Or paste the JSON that Claude gives you for a short test.</p><textarea id="imp" placeholder='{"name":"My test","mins":20,"questions":[{"t":"Grammar","p":"Sentence with ___ blank.","c":["A","B","C","D"],"a":0,"e":"Why A is right"}]}'></textarea><div class="row"><button class="btn" data-a="imp">Add test</button><span id="impm">${esc(msg)}</span></div></details></main>`;$('#app').insertAdjacentHTML('beforeend',extras())}
+/* ===== Analyze (v4) =====
+   Official domain weights (College Board test specs) turn uneven practice into a fair score estimate,
+   and rank skills by how many points fixing them is worth. Pace = real test time per question. */
+const DW={rw:{'Craft and Structure':.28,'Information and Ideas':.26,'Standard English Conventions':.26,'Expression of Ideas':.2},m:{'Algebra':.35,'Advanced Math':.35,'Problem-Solving and Data Analysis':.15,'Geometry and Trigonometry':.15}};
+const PACE={rw:71,m:95},DWT={E:1,M:1.6,H:2.3};let AN={sec:'a'},_CAT=null;
+const r10=v=>Math.max(200,Math.min(800,Math.round(v/10)*10)),dayK=t=>{const x=new Date(t);x.setHours(0,0,0,0);return x.getTime()};
+function catalog(){if(_CAT)return _CAT;const c={};act().forEach(x=>{const o=c[x.s+'|'+x.k]=c[x.s+'|'+x.k]||{s:x.s,d:x.d,k:x.k,tot:0};o.tot++});return _CAT=c}
+function estSec(E,sec){const a=E.filter(x=>x.it.s===sec);if(a.length<20)return{n:a.length};
+ const dom={},all=[0,0];a.forEach(x=>{const k=DWT[x.it.f]||1.6,o=dom[x.it.d]=dom[x.it.d]||[0,0,0];o[0]+=k;o[2]++;all[0]+=k;if(x.s.r){o[1]+=k;all[1]+=k}});
+ const gA=all[1]/all[0];let acc=0;Object.entries(DW[sec]).forEach(([d,w])=>{const o=dom[d],n=o?o[2]:0,sh=n/(n+6);acc+=w*(sh*(o?o[1]/o[0]:gA)+(1-sh)*gA)});
+ const mid=200+600*Math.min(1,Math.max(0,(acc-.2)/.75)),mg=Math.min(120,Math.max(20,260/Math.sqrt(a.length)));
+ return{n:a.length,mid,lo:r10(mid-mg),hi:r10(mid+mg)}}
+function skillAgg(E){const c=catalog(),m={};Object.entries(c).forEach(([key,o])=>{m[key]={...o,n:0,r:0,t:0,f:{E:[0,0],M:[0,0],H:[0,0]}}});
+ E.forEach(x=>{const key=x.it.s+'|'+x.it.k,o=m[key]||(m[key]={s:x.it.s,d:x.it.d,k:x.it.k,tot:0,n:0,r:0,t:0,f:{E:[0,0],M:[0,0],H:[0,0]}});o.n++;o.t+=x.s.t||0;if(x.s.r)o.r++;const f=o.f[x.it.f];if(f){f[1]++;if(x.s.r)f[0]++}});
+ const nd={};Object.values(m).forEach(o=>{nd[o.s+o.d]=(nd[o.s+o.d]||0)+1});
+ return Object.values(m).map(o=>{const p=(o.r+1.5)/(o.n+2),w=((DW[o.s]||{})[o.d]||.2)/(nd[o.s+o.d]||1),gap=o.n?Math.max(0,.88-p):.2;
+  return{...o,p,acc:o.n?o.r/o.n:null,imp:gap*w*(o.n?1:.6),lv:!o.n?['new','Not started']:o.n<5?['few','Too few']:o.r/o.n>=.85?['m3','Strong']:o.r/o.n>=.65?['m2','Developing']:['m1','Weak']}})}
+const hcl=(r,m)=>m?`<span class="hc h${r/m<.5?0:r/m<.7?1:r/m<.85?2:3}" title="${Math.round(r/m*100)}% correct">${r}/${m}</span>`:'<span class="hc hx">–</span>';
+function series(LG,days){const t0=dayK(Date.now()),m={};LG.forEach(e=>{const k=dayK(e[3]),o=m[k]=m[k]||[0,0];o[0]++;if(e[1])o[1]++});
+ const out=[];for(let i=days-1;i>=0;i--){const d=new Date(t0);d.setDate(d.getDate()-i);const o=m[d.getTime()]||[0,0];out.push({t:d.getTime(),n:o[0],c:o[1]})}return out}
+function trendSVG(D){const W=600,H=170,L=34,R=8,T=12,B=22,iw=W-L-R,ih=H-T-B,n=D.length,x=i=>L+iw*(i+.5)/n,y=v=>T+ih*(1-v),mx=Math.max(1,...D.map(d=>d.n)),bw=Math.max(3,iw/n*.62);
+ const roll=D.map((d,i)=>{let a=0,c=0;for(let j=Math.max(0,i-6);j<=i;j++){a+=D[j].n;c+=D[j].c}return a>=5?c/a:null});
+ let path='',pen=0;roll.forEach((v,i)=>{if(v===null){pen=0;return}path+=(pen?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1);pen=1});
+ const dl=t=>new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric'}),last=roll.filter(v=>v!==null).pop();
+ return `<svg class="an-ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Accuracy over the last ${n} days${last!=null?', currently '+Math.round(last*100)+'%':''}">
+ ${[.5,.8,1].map(v=>`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-dasharray="${v===.8?'4 4':'0'}"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v*100}%</text>`).join('')}
+ ${D.map((d,i)=>d.n?`<rect x="${(x(i)-bw/2).toFixed(1)}" y="${(T+ih-ih*.5*d.n/mx).toFixed(1)}" width="${bw.toFixed(1)}" height="${(ih*.5*d.n/mx).toFixed(1)}" rx="2" fill="var(--b2)" opacity=".2"><title>${dl(d.t)}: ${d.n} questions, ${Math.round(d.c/d.n*100)}% correct</title></rect>`:'').join('')}
+ ${path?`<path d="${path}" fill="none" stroke="var(--b2)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`:''}
+ ${roll.map((v,i)=>v!==null&&i===n-1?`<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="var(--b2)"/>`:'').join('')}
+ <text x="${L}" y="${H-4}">${dl(D[0].t)}</text><text x="${W-R}" y="${H-4}" text-anchor="end">Today</text></svg>`}
+function testsSVG(H0){const P=H0.slice(0,20).reverse(),W=600,H=150,L=34,R=8,T=12,B=22,iw=W-L-R,ih=H-T-B,n=P.length,x=i=>L+(n<2?iw/2:iw*i/(n-1)),y=v=>T+ih*(1-v/100);
+ return `<svg class="an-ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Score percent on your last ${n} tests">${[50,80,100].map(v=>`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v}%</text>`).join('')}
+ <path d="${P.map((h,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(h.p).toFixed(1)).join('')}" fill="none" stroke="var(--b2)" stroke-width="2.5"/>${P.map((h,i)=>`<circle cx="${x(i).toFixed(1)}" cy="${y(h.p).toFixed(1)}" r="4" fill="var(--b2)"><title>${esc(h.n)} · ${new Date(h.d).toLocaleDateString()} · ${h.s}/${h.N} (${h.p}%)</title></circle>`).join('')}</svg>`}
+function heatHTML(LG){const t0=dayK(Date.now()),cnt={};LG.forEach(e=>{const k=dayK(e[3]);cnt[k]=(cnt[k]||0)+1});
+ const st=new Date(t0);st.setDate(st.getDate()-st.getDay()-7*15);let h='';
+ for(let i=0;i<112;i++){const d=new Date(st);d.setDate(st.getDate()+i);const k=d.getTime(),n=cnt[k]||0;h+=k>t0?'<i class="fut"></i>':`<i class="l${n?n<5?1:n<15?2:n<30?3:4:0}" title="${d.toLocaleDateString()}: ${n} question${n===1?'':'s'}"></i>`}
+ return `<div class="hm" role="img" aria-label="Practice activity, last 16 weeks">${h}</div><div class="an-ax"><span></span><span class="hm-k">Less <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> More</span></div>`}
 function anV(){
- const X=stats(),dd=['E','M','H'].map(d=>{const a=X.E.filter(x=>x.it.f===d);return[d,a.filter(x=>x.s.r).length,a.length]});
- $("#app").innerHTML=topbar()+`<main class="rs wide"><h1>Analyze</h1><div class="sg"><div class="st"><b>${X.E.length}</b><span>Questions solved</span></div><div class="st"><b>${X.E.length?Math.round(X.C/X.E.length*100)+'%':'–'}</b><span>Accuracy</span></div><div class="st"><b>${X.st}</b><span>Day streak</span></div><div class="st"><b>${X.E.length?fmt(Math.round(X.E.reduce((a,x)=>a+x.s.t,0)/X.E.length)):'–'}</b><span>Avg time per question</span></div></div>
-<div class="row"><button class="btn alt sm" data-a="sol">Open solved questions</button></div>
-${scoreCard(X)}<h2>By skill</h2>${X.skl.length?`<div class="cd" style="padding:1rem 1.5rem">${X.skl.map(([t,[r,m]])=>`<div class="br wk"><span title="${esc(t)}">${esc(t)}</span><div class="tr"><i style="width:${r/m*100}%"></i></div><b>${r}/${m}</b></div>`).join('')}</div>`:'<p>Solve questions in the Library to see your skills here.</p>'}
-<h2>By difficulty</h2>${dd.some(x=>x[2])?`<div class="cd" style="padding:1rem 1.5rem">${dd.map(([d,r,m])=>m?`<div class="br wk"><span>${DFN[d]}</span><div class="tr"><i style="width:${r/m*100}%"></i></div><b>${r}/${m}</b></div>`:'').join('')}</div>`:'<p>No data yet.</p>'}
-<h2>Past test results</h2>${hist.length?hbar(hist.slice(0,20).map(h=>h.d))+hist.slice(0,20).map((h,i)=>`<p>${hck(h)}${h.q?`<button class="lk" data-a="open" data-k="${i}">View analysis</button> `:''}${new Date(h.d).toLocaleDateString()} · ${esc(h.n)} · <b>${h.s}/${h.N}</b> (${h.p}%)</p>`).join("")+'<button class="btn alt" data-a="clr">Clear history</button>':"<p>No tests finished yet.</p>"}</main>`;$('#app').insertAdjacentHTML('beforeend',extras())}
+ const X=stats(),sec=AN.sec,inS=s=>sec==='a'||s===sec,E=X.E.filter(x=>inS(x.it.s)),C=E.filter(x=>x.s.r).length,now=Date.now(),WK=7*864e5;
+ const LG=LOG.filter(e=>{const it=byId(e[0]);return it&&inS(it.s)}),acc=a=>a.length?a.filter(e=>e[1]).length/a.length:null;
+ const a1=acc(LG.filter(e=>e[3]>now-WK)),a0=acc(LG.filter(e=>e[3]<=now-WK&&e[3]>now-2*WK)),dl=a1!==null&&a0!==null?Math.round((a1-a0)*100):null,wkN=LG.filter(e=>e[3]>now-WK).length;
+ const tq=E.filter(x=>x.s.t>0),avgT=tq.length?Math.round(tq.reduce((a,x)=>a+x.s.t,0)/tq.length):0,paceR=tq.length?tq.reduce((a,x)=>a+x.s.t/PACE[x.it.s],0)/tq.length:0;
+ const tabs=`<div class="an-tabs" role="tablist">${[['a','All'],['rw','Reading & Writing'],['m','Math']].map(([v,t])=>`<button role="tab" aria-selected="${sec===v}" class="${sec===v?'on':''}" data-an="sec" data-v="${v}">${t}</button>`).join('')}</div>`;
+ const kpi=`<div class="sg"><div class="st"><b>${E.length}</b><span>Questions solved${wkN?` · ${wkN} this week`:''}</span></div>
+ <div class="st"><b>${E.length?Math.round(C/E.length*100)+'%':'–'}${dl!==null&&dl!==0?`<span class="an-d ${dl>0?'up':'dn'}">${dl>0?'▲':'▼'} ${Math.abs(dl)}</span>`:''}</b><span>Accuracy${dl!==null?' · vs last week':''}</span></div>
+ <div class="st"><b>${X.st}</b><span>Day streak · ${X.today}/${GOAL} today</span></div>
+ <div class="st"><b>${avgT?fmt(avgT):'–'}</b><span>${avgT?`Avg per question · ${Math.round(paceR*100)}% of test pace`:'Avg time per question'}</span></div></div>`;
+ /* score + plan */
+ const SATD=ST('gb_sat')||'',TGT=+ST('gb_tgt')||0,R=estSec(X.E,'rw'),M=estSec(X.E,'m'),both=R.lo&&M.lo,dleft=SATD?Math.ceil((new Date(SATD+'T08:00')-now)/864e5):null;
+ const scale=(lo,hi,min,max,tg)=>`<div class="an-scale"><i style="left:${(lo-min)/(max-min)*100}%;width:${Math.max(1.5,(hi-lo)/(max-min)*100)}%"></i>${tg&&tg>=min&&tg<=max?`<b style="left:${(tg-min)/(max-min)*100}%" data-l="Target ${tg}"></b>`:''}</div><div class="an-ax"><span>${min}</span><span>${max}</span></div>`;
+ const sRow=(t,e,s)=>`<div><div class="an-sr"><span>${t}</span><b>${e.lo?e.lo+'–'+e.hi:'–'}</b></div>${e.lo?scale(e.lo,e.hi,200,800):`<p class="hint">Solve ${20-e.n} more ${TS[s]} questions to unlock.</p>`}</div>`;
+ const score=`<div class="an-card"><h3>Estimated score</h3>${sec!=='m'?sRow('Reading &amp; Writing',R,'rw'):''}${sec!=='rw'?sRow('Math',M,'m'):''}
+ ${sec==='a'?`<div class="an-tot"><div class="an-sr"><span>Total</span><b>${both?(R.lo+M.lo)+'–'+(R.hi+M.hi):'–'}</b></div>${both?scale(R.lo+M.lo,R.hi+M.hi,400,1600,TGT):''}</div>`:''}
+ <p class="hint">Your latest answer to each question, weighted by difficulty and by how much each domain counts on the real test, so practicing one area a lot does not skew it. Unofficial. Check it with a full-length test.</p></div>`;
+ let planTxt='';if(dleft!==null){const mid=both?R.mid+M.mid:0;planTxt=dleft<0?'<p>Your test date has passed. Set your next one.</p>':`<p class="an-big"><b>${dleft}</b> day${dleft===1?'':'s'} until test day</p>`+
+  (dleft>=0&&TGT&&both?`<p>${mid>=TGT?`Your estimate is at your target. Keep it there with timed sets.`:`About <b>${Math.round((TGT-mid)/10)*10}</b> points to go. Start with the top items in “Study next”.`}</p>`:'')+
+  (dleft>=0&&dleft<=10?`<ul class="an-tips"><li>Take a full timed test ${dleft>3?'every 2–3 days':'no later than 2 days before'}, then review every miss.</li><li>Redo your misses in Smart review daily. They are your fastest points.</li>${dleft<=2?'<li>The day before: light review only, sleep early, pack ID and a charged device.</li>':''}</ul>`:'')}
+ const plan=`<div class="an-card an-plan"><h3>Test-day plan</h3>${planTxt||'<p class="hint">Add your test date and target to get a countdown and a gap to close.</p>'}<div class="row"><label>Test date <input type="date" data-an="sat" value="${esc(SATD)}"></label><label>Target <input type="number" min="400" max="1600" step="10" placeholder="1400" data-an="tgt" value="${TGT||''}"></label></div></div>`;
+ /* skills */
+ const SK=skillAgg(X.E).filter(o=>inS(o.s)),pri=SK.filter(o=>o.imp>0.0005&&(o.n<5?o.tot>0:1)).sort((a,b)=>b.imp-a.imp).slice(0,6);
+ const why=o=>!o.n?`Not started · ${o.tot} questions available`:o.n<5?`${o.r}/${o.n} so far. Needs a few more to judge`:`${Math.round(o.acc*100)}% of ${o.n}`+(o.f.H[1]&&o.f.H[0]/o.f.H[1]<.5?` · hard ones ${o.f.H[0]}/${o.f.H[1]}`:'')+(o.f.E[1]-o.f.E[0]?` · ${o.f.E[1]-o.f.E[0]} easy miss${o.f.E[1]-o.f.E[0]>1?'es':''}`:'');
+ const priH=`<div class="an-card"><h3>Study next</h3><p class="hint" style="margin-top:0">Ranked by points you can gain: low accuracy × how much the skill counts on the test.</p>${pri.length?pri.map((o,i)=>`<div class="an-pri"><span class="n">${i+1}</span><span><b>${esc(o.k)}</b><small>${sec==='a'?TS[o.s]+' · ':''}${esc(why(o))}</small></span><button class="btn sm" data-a="hq" data-q="sk:${esc(o.k)}">Practice 10</button></div>`).join(''):'<p>Nothing stands out. Every skill is strong. Keep it fresh with timed full tests.</p>'}</div>`;
+ const order=s=>Object.keys(DW[s]);let tbl='';['rw','m'].filter(inS).forEach(s=>{order(s).forEach(d=>{const rows=SK.filter(o=>o.s===s&&o.d===d).sort((a,b)=>a.k.localeCompare(b.k));if(!rows.length)return;
+  const t=rows.reduce((a,o)=>{['E','M','H'].forEach((f,j)=>{a[j][0]+=o.f[f][0];a[j][1]+=o.f[f][1]});a[3][0]+=o.r;a[3][1]+=o.n;return a},[[0,0],[0,0],[0,0],[0,0]]);
+  tbl+=`<tr class="dm"><td>${esc(d)} <small>${Math.round(DW[s][d]*100)}% of ${s==='rw'?'R&amp;W':'Math'}</small></td>${t.map(([r,m])=>`<td>${hcl(r,m)}</td>`).join('')}<td></td></tr>`+rows.map(o=>`<tr><td>${esc(o.k)}</td>${['E','M','H'].map(f=>`<td>${hcl(...o.f[f])}</td>`).join('')}<td>${hcl(o.r,o.n)}</td><td><span class="lv ${o.lv[0]}">${o.lv[1]}</span>${o.n||o.tot?` <button class="lk" data-a="hq" data-q="sk:${esc(o.k)}" aria-label="Practice ${esc(o.k)}">Practice</button>`:''}</td></tr>`).join('')})});
+ const mastery=`<h2>Skill map</h2><div class="an-card" style="padding:.5rem .75rem"><div style="overflow-x:auto"><table class="an-tbl"><thead><tr><th>Skill</th><th>Easy</th><th>Medium</th><th>Hard</th><th>All</th><th>Level</th></tr></thead><tbody>${tbl}</tbody></table></div><p class="hint">Colors: <span class="hc h0">&lt;50%</span> <span class="hc h1">50–69%</span> <span class="hc h2">70–84%</span> <span class="hc h3">85%+</span></p></div>`;
+ /* pacing & mistakes */
+ const q4={a:0,b:0,c:0,d:0};tq.forEach(x=>{const f=x.s.t<=PACE[x.it.s];q4[x.s.r?(f?'a':'b'):(f?'c':'d')]++});
+ const rush=E.filter(x=>!x.s.r&&x.s.t>0&&x.s.t<PACE[x.it.s]*.5).length,em=E.filter(x=>!x.s.r&&x.it.f==='E').length,ms=E.length-C;
+ const byF=['E','M','H'].map(f=>{const a=tq.filter(x=>x.it.f===f);return[f,a.length?Math.round(a.reduce((s,x)=>s+x.s.t,0)/a.length):0,a.length]});
+ const pacing=`<div class="an-card"><h3>Pacing</h3>${tq.length?`<div class="an-q"><div class="qa"><b>${q4.a}</b>Fast &amp; right</div><div class="qb"><b>${q4.b}</b>Slow but right</div><div class="qc"><b>${q4.c}</b>Fast &amp; wrong</div><div class="qd"><b>${q4.d}</b>Slow &amp; wrong</div></div>
+  <p class="hint">“Fast” means within test pace (R&amp;W ${fmt(PACE.rw)}, Math ${fmt(PACE.m)} per question). ${q4.c>q4.d?'Most misses come when you go fast: slow down and re-read the question.':q4.d?'Most misses come after spending a long time: when stuck, guess, mark it and move on.':''}</p>
+  <div class="an-ft">${byF.filter(f=>f[2]).map(([f,t])=>`<span>${DFN[f]} <b>${fmt(t)}</b></span>`).join('')}</div>`:'<p class="hint">Solve questions to see your pacing.</p>'}</div>`;
+ const mist=`<div class="an-card"><h3>Mistakes to fix</h3>${ms?`<div class="an-ml"><div><b>${ms}</b><span>missed in total</span><button class="btn alt sm" data-a="hq" data-q="miss">Redo 10</button></div>
+  <div><b>${em}</b><span>easy questions missed. On the adaptive test, these cost the most</span>${em?'<button class="btn alt sm" data-a="hq" data-q="em">Redo</button>':''}</div>
+  <div><b>${rush}</b><span>rushed: wrong in under half the test pace</span>${rush?'<button class="btn alt sm" data-a="hq" data-q="rush">Redo</button>':''}</div>
+  <div><b>${srsDue().filter(x=>inS(x.s)).length}</b><span>due in Smart review today</span>${srsDue().length?'<button class="btn alt sm" data-a="hq" data-q="srs">Review</button>':''}</div></div>`:'<p class="hint">No misses yet.</p>'}</div>`;
+ const D=series(LG,30),act30=D.filter(d=>d.n).length;
+ const trend=`<div class="an-card"><h3>Accuracy trend <small class="hint">· 7-day average, last 30 days</small></h3>${LG.length>=5?trendSVG(D)+`<p class="hint">Bars show questions per day. Practiced on ${act30} of the last 30 days.</p>`:'<p class="hint">The trend appears after a few practice days.</p>'}</div>`;
+ const heat=`<div class="an-card"><h3>Activity</h3>${heatHTML(LG)}</div>`;
+ const tests=`<h2>Past test results</h2>${hist.length?(hist.length>1?`<div class="an-card">${testsSVG(hist)}</div>`:'')+hbar(hist.slice(0,20).map(h=>h.d))+hist.slice(0,20).map((h,i)=>`<p>${hck(h)}${h.q?`<button class="lk" data-a="open" data-k="${i}">View analysis</button> `:''}${new Date(h.d).toLocaleDateString()} · ${esc(h.n)} · <b>${h.s}/${h.N}</b> (${h.p}%)</p>`).join("")+'<button class="btn alt" data-a="clr">Clear history</button>':"<p>No tests finished yet.</p>"}`;
+ const empty=!E.length?`<div class="an-card"><h3>Start here</h3><p>Solve questions in the Library or take a test. This page then shows your estimated score, the skills worth the most points, your pacing and your progress.</p><div class="row"><button class="btn" data-a="lib">Open the Library</button><button class="btn alt" data-a="mt">My tests</button></div></div>`:'';
+ $("#app").innerHTML=topbar()+`<main class="rs wide an"><div class="an-hd"><h1>Analyze</h1><button class="btn alt sm" data-a="sol">Solved questions</button></div>${tabs}${kpi}${empty}
+ <div class="an-g2">${score}${plan}</div>${E.length?`<div class="an-g2">${priH}${mist}</div><div class="an-g2">${trend}${pacing}</div>${heat}${mastery}`:heat}${tests}</main>`;$('#app').insertAdjacentHTML('beforeend',extras())}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-an="sec"]');if(!t||S.v!=='an')return;AN.sec=t.dataset.v;render()});
+document.addEventListener('change',e=>{const t=e.target,k=t.dataset&&t.dataset.an;if(!k||S.v!=='an')return;
+ if(k==='sat'){SV('gb_sat',t.value||'')}else if(k==='tgt'){const v=Math.round(+t.value/10)*10;SV('gb_tgt',v>=400&&v<=1600?v:0)}render()});
 function results(){if(S.ld){$("#app").innerHTML=topbar()+'<main class="rs wide"><h1>Loading your test…</h1></main>';return}
   const q=S.q,n=q.length,ok=q.map((x,k)=>okq(x,S.a[k])),un=S.a.map(a=>a===-1||a===''),ua=un.filter(Boolean).length,sc=ok.filter(Boolean).length,wr=n-sc-ua,p=Math.round(sc/n*100);
   const tp={};q.forEach((x,k)=>{const t=x.t||"General";tp[t]=tp[t]||[0,0];tp[t][1]++;if(ok[k])tp[t][0]++});
@@ -729,6 +859,9 @@ let UQ=ST('gb_uq')||[],SOL=ST('gb_sol')||{},LB=LB0(),P=null,PT,BG={t:'',j:'',m:'
 /* Smart review: questions you miss come back after 1, 3, 7, 14 and 30 days (Leitner-style). */
 const SRSI=[1,3,7,14,30];let SRS=ST('gb_srs')||{};
 (function(){let ch=0;Object.entries(SOL).forEach(([id,x])=>{if(x&&!x.r&&!SRS[id]){SRS[id]={b:0,nx:(x.d||0)+864e5};ch=1}});if(ch)SV('gb_srs',SRS)})();
+/* Every attempt (id, right, seconds, time) for trends. Seeded once from the latest answers. */
+let LOG=ST('gb_log');if(!Array.isArray(LOG)){LOG=Object.entries(SOL).map(([id,x])=>[id,x&&x.r?1:0,(x&&x.t)||0,(x&&x.d)||0]).sort((a,b)=>a[3]-b[3]);SV('gb_log',LOG)}
+const logA=(id,r,t,d)=>{LOG.push([id,r?1:0,t||0,d]);if(LOG.length>20000)LOG.splice(0,LOG.length-20000)};
 function srsUp(id,r,D){const x=SRS[id];if(!r){SRS[id]={b:0,nx:D+864e5};return}if(!x||x.nx>D)return;if(x.b+1>=SRSI.length){delete SRS[id];return}SRS[id]={b:x.b+1,nx:D+SRSI[x.b+1]*864e5}}
 const srsDue=()=>Object.entries(SRS).filter(([,x])=>x.nx<=Date.now()).sort((a,b)=>a[1].nx-b[1].nx).map(([id])=>byId(id)).filter(x=>x&&x.v);
 const srsLabel=()=>{const n=srsDue().length;return n?n+' due · spaced repetition':'Nothing due. Nice work'};
@@ -790,7 +923,7 @@ function lqV(){const it=P.list[P.i],d=P.d,M=it.s==='m',n=P.list.length,s=SOL[it.
  $('#app').innerHTML=hdr+body+ft+(refOn?REF:'');place()}
 function check(){if(!P||!P.d||P.done)return;const it=P.list[P.i],mc=it.t==='mc';if(it.a!==null&&(P.sel===-1||P.sel===''))return;
  if(it.a===null){P.done=1;P.self=1;return}save(mc?P.sel===it.a:okq({g:1,a:it.a},String(P.sel)))}
-function save(ok){const it=P.list[P.i],o=SOL[it.id];P.done=1;P.ok=ok;SOL[it.id]={r:ok?1:0,a:P.sel,t:P.qt,d:Date.now(),n:(o?o.n:0)+1};SV('gb_sol',SOL)}
+function save(ok){const it=P.list[P.i],o=SOL[it.id];P.done=1;P.ok=ok;const D=Date.now();SOL[it.id]={r:ok?1:0,a:P.sel,t:P.qt,d:D,n:(o?o.n:0)+1};logA(it.id,ok,P.qt,D);SV('gb_sol',SOL);SV('gb_log',LOG)}
 function solV(){const E=Object.entries(SOL).map(([id,s])=>({it:byId(id),s})).filter(x=>x.it).sort((a,b)=>b.s.d-a.s.d),f=LB.sf||'a',C=E.filter(x=>x.s.r).length,W=E.length-C,V=E.filter(x=>f==='a'||(f==='c')===!!x.s.r);LB.sl=V.map(x=>x.it);
  $("#app").innerHTML=topbar()+`<main class="rs wide"><h1>Solved Questions</h1><p>${E.length?`<b>${E.length}</b> solved · <b class="good">${C} correct</b> · <b class="warn">${W} wrong</b> · ${Math.round(C/E.length*100)}% accuracy · avg ${fmt(Math.round(E.reduce((a,x)=>a+x.s.t,0)/E.length))} per question`:'You have not solved any questions yet. Open the Question Library and press Check.'}</p>
 <div class="row"><button class="btn${f==='a'?'':' alt'} sm" data-a="sf" data-k="0">All (${E.length})</button><button class="btn${f==='c'?'':' alt'} sm" data-a="sf" data-k="1">Correct (${C})</button><button class="btn${f==='w'?'':' alt'} sm" data-a="sf" data-k="2">Wrong (${W})</button>${E.length?'<button class="btn alt sm" data-a="sclr">Reset solved</button>':''}</div>
@@ -869,12 +1002,14 @@ function scoreCard(X){
  const R=est('rw'),M=est('m'),row=(t,e)=>`<div class="st"><b>${e.lo?e.lo+'–'+e.hi:'–'}</b><span>${t}${e.lo?'':' · solve '+(NEED-e.n)+' more'}</span></div>`;
  return `<h2>Estimated score</h2><div class="sg">${row('Reading &amp; Writing',R)}${row('Math',M)}<div class="st"><b>${R.lo&&M.lo?(R.lo+M.lo)+'–'+(R.hi+M.hi):'–'}</b><span>Total estimate</span></div></div><p class="hint">A rough range from your latest answer to each Library question, weighted by difficulty. It is not an official score. Confirm it with a full-length Bluebook test.</p>`}
 function qod(){const A=act();return A.length?A[Math.floor(Date.now()/864e5)%A.length]:null}
-function qpool(q){if(q==='srs')return srsDue();const A=act(),X=stats();
+function qpool(q){if(q==='srs')return srsDue();
+ if(q.startsWith('sk:')){const k=q.slice(3),A=act().filter(x=>x.k===k),w=A.filter(x=>SOL[x.id]&&!SOL[x.id].r),u=A.filter(x=>!SOL[x.id]);return w.length+u.length>=5?w.concat(u):A}
+ if(q==='em'||q==='rush')return stats().E.filter(x=>!x.s.r&&(q==='em'?x.it.f==='E':x.s.t>0&&x.s.t<PACE[x.it.s]*.5)).map(x=>x.it);const A=act(),X=stats();
  if(q==='qod'){const x=qod();return x?[x]:[]}
  if(q==='miss')return X.E.filter(x=>!x.s.r).map(x=>x.it);
  if(q==='weak'){const w=X.skl.find(k=>k[1][0]<k[1][1]);return w?A.filter(x=>x.k===w[0]):[]}
  const u=A.filter(x=>x.s===q&&!SOL[x.id]);return u.length?u:A.filter(x=>x.s===q)}
-const quick=q=>q==='qod'?qpool(q):q==='srs'?qpool(q).slice(0,10):shf(qpool(q)).slice(0,10);
+const quick=q=>q==='qod'?qpool(q):q.startsWith('sk:')?(l=>shf(l.slice(0,Math.max(30,l.filter(x=>SOL[x.id]&&!SOL[x.id].r).length))).slice(0,10))(qpool(q)):q==='srs'?qpool(q).slice(0,10):shf(qpool(q)).slice(0,10);
 document.addEventListener('click',e=>{if(SETO&&!e.target.closest('.br2')){SETO=0;render()}if(LB.o&&!e.target.closest('.ms')){LB.o='';if(S.v==='lib')render()}});
 /* ===== Adaptive full-length generator ===== */
 /* Research notes: Math Module 1 averages ~8 easy / 9 medium / 5 hard (of 22); harder Module 2 ~3/6/13; easier Module 2 ~15/5/2
@@ -992,8 +1127,9 @@ function delHist(){let ch=0;const ids=HX.sel;
  hist.filter(h=>ids.has(h.d)).forEach(h=>{
   if(h.pv){Object.keys(h.pv).forEach(id=>{const c=SOL[id];if(c&&c.d===h.sd){if(h.pv[id])SOL[id]=h.pv[id];else delete SOL[id];ch=1}})}
   else if(h.q){h.q.forEach(x=>{if(!x||!x.id)return;const c=SOL[x.id];if(c&&c.d<=h.d+50&&c.d>=h.d-5000){delete SOL[x.id];ch=1}})}});
+ hist.filter(h=>ids.has(h.d)).forEach(h=>{const n=LOG.length;LOG=LOG.filter(e=>h.sd?e[3]!==h.sd:!(e[3]<=h.d+50&&e[3]>=h.d-5000));if(LOG.length!==n)SV('gb_log',LOG)});
  hist=hist.filter(h=>!ids.has(h.d));SV('bb_hist',hist);if(ch)SV('gb_sol',SOL);HX={on:0,sel:new Set()}}
-function recSol(){let ch=0;const D=Date.now(),pv={};S.q.forEach((x,k)=>{if(!x.lib||S.a[k]===-1||S.a[k]==='')return;const o=SOL[x.id];if(!(x.id in pv))pv[x.id]=o||0;const rr=okq(x,S.a[k])?1:0;srsUp(x.id,rr,D);SOL[x.id]={r:rr,a:S.a[k],t:S.tt[k],d:D,n:(o?o.n:0)+1};ch=1});if(ch){SV('gb_sol',SOL);SV('gb_srs',SRS)}return{D,pv}}
+function recSol(){let ch=0;const D=Date.now(),pv={};S.q.forEach((x,k)=>{if(!x.lib||S.a[k]===-1||S.a[k]==='')return;const o=SOL[x.id];if(!(x.id in pv))pv[x.id]=o||0;const rr=okq(x,S.a[k])?1:0;srsUp(x.id,rr,D);logA(x.id,rr,S.tt[k],D);SOL[x.id]={r:rr,a:S.a[k],t:S.tt[k],d:D,n:(o?o.n:0)+1};ch=1});if(ch){SV('gb_sol',SOL);SV('gb_srs',SRS);SV('gb_log',LOG)}return{D,pv}}
 const qtx=x=>x.lib?(x._m?(x.qi?img(x.qi,x.qw):`<p class="ps">${esc(x.p)}</p>`):`<div class="ps">${para(x.p).replace(/___+/,'<span class="blank"></span>')}</div>`):`<p class="ps">${(x._m||S.T.math)?esc(x.p):blank(x.p)}</p>`;
 const ch=(x,j)=>x.c&&x.c[j]!==undefined?L[j]+". "+(x.cw?img(x.c[j],x.cw[j]):esc(x.c[j])):'–';
 const rat=x=>x.lib?(x.ri?img(x.ri,x.rw):para(x.e)):`<p>${esc(x.e||"")}</p>`;

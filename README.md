@@ -1,4 +1,4 @@
-# Greenbook – SAT practice (v3)
+# Greenbook – SAT practice (v4)
 
 A free, offline-capable, Bluebook-style practice app for the digital SAT. It runs entirely in the browser, with no account and no server.
 
@@ -7,6 +7,21 @@ A free, offline-capable, Bluebook-style practice app for the digital SAT. It run
 - **Analytics**: accuracy by skill and difficulty, pacing, streaks, daily goal, past results
 - **Vocab notebook** with spaced repetition, built from words you highlight while solving
 - **Installable PWA** that works offline once questions are saved to the device
+
+## What's new in v4: a smarter Analyze page
+
+| Area | Change |
+| --- | --- |
+| **Section tabs** | View All, Reading & Writing or Math on their own. |
+| **Fairer score estimate** | Weighted by difficulty *and* by each domain's share of the real test (for example Algebra 35%, Geometry 15%), so drilling one area no longer skews the estimate. Shown on a 200–800 / 400–1600 scale with your target marked. |
+| **Test-day plan** | Set your test date and target score: countdown, points still to gain, and last-week tips. |
+| **Study next** | Skills ranked by points you can gain (low accuracy × how much the skill counts), each with a one-tap "Practice 10" set that starts with your misses. |
+| **Skill map** | Every domain and skill × Easy / Medium / Hard, color-coded, with a mastery level and a Practice button. |
+| **Mistakes to fix** | Total misses, easy misses (the costliest on the adaptive test), rushed misses and Smart review, each one tap to redo. |
+| **Pacing** | Fast/slow × right/wrong against real test pace, plus time by difficulty and advice on what to change. |
+| **Trends** | 30-day accuracy trend (7-day average), week-over-week change, a 16-week activity map and a chart of your test scores. |
+| **Attempt history** | Every answer is now logged (`gb_log`, included in backups) so trends are real. Existing answers seed it on first load. |
+| **Data fix** | Two questions were filed under "Cross-text Connections" instead of "Cross-Text Connections" and showed up as a separate skill. |
 
 ## What's new in v3
 
