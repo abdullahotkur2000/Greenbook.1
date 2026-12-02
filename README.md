@@ -8,6 +8,13 @@ A free, offline-capable, Bluebook-style practice app for the digital SAT. It run
 - **Vocab notebook** with spaced repetition, built from words you highlight while solving
 - **Installable PWA** that works offline once questions are saved to the device
 
+## What's new in v4.2
+
+| Area | Change |
+| --- | --- |
+| **Printable mistake sheet** | Analyze → Mistakes to fix → *Print mistake sheet* builds a clean, ink-friendly page (or PDF) with your 40 most recent misses: question, choices, your answer, the correct answer, why you missed it and the explanation. Follows the All / R&W / Math tab. Made for the night-before review. |
+| **Grid-in scoring fix** | Long decimals are now accepted when truncated or rounded, as College Board allows (for example 3/17 as 0.176 or 2/3 as .666 / 0.667). Before, any form not in the answer list was marked wrong. Short answers like 0.18 are still wrong. |
+
 ## What's new in v4.1
 
 | Area | Change |

@@ -442,6 +442,16 @@ html[data-theme=dark] .lv.m2{color:#f0c36b}
 .an-why>div{display:grid;grid-template-columns:minmax(7rem,11rem) 1fr 2rem;gap:.6rem;align-items:center;font-size:.85rem;margin:.35rem 0}.an-why b{text-align:right}
 .plan{list-style:none;margin:.25rem 1.5rem .5rem;padding:0}.plan li{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.45rem 0;border-top:1px solid var(--line);font-size:.92rem}
 .plan li:first-child{border-top:0}.plan li.dn span{color:var(--mut);text-decoration:line-through}.plan small{color:var(--mut)}
+#pm{display:none}
+@media print{body.printing>*:not(#pm){display:none!important}body.printing{background:#fff!important}
+ body.printing #pm{display:block;color:#000;font:10.5pt/1.45 Georgia,serif;padding:0}
+ #pm h1{font:700 16pt system-ui,sans-serif;margin:0}#pm .pm-sub{font:9pt system-ui,sans-serif;color:#444;margin:.2rem 0 .6rem}
+ #pm .pm-q{border-top:1px solid #999;padding-top:6pt;margin-top:10pt;container-type:inline-size}
+ #pm h2{font:700 11pt system-ui,sans-serif;margin:0 0 4pt;break-after:avoid}#pm h2 small{font-weight:400;color:#555}
+ #pm .mi{filter:none!important;mix-blend-mode:normal!important;max-width:100%}
+ #pm .pm-c{list-style:none;padding:0;margin:4pt 0;break-inside:avoid}#pm .pm-c li{margin:2pt 0;display:flex;gap:4pt;align-items:flex-start}#pm .pm-c em{font-size:9pt;color:#a00}
+ #pm .pm-e{border-left:2pt solid #999;padding-left:6pt;margin-top:4pt;font-size:9.5pt}#pm .blank{display:inline-block;border-bottom:1px solid #000;width:3em}
+ @page{margin:14mm}}
 </style>
 </head>
 <body>
@@ -509,7 +519,9 @@ const bm=f=>`<svg width="14" height="17" viewBox="0 0 14 17" aria-hidden="true">
 const legend='<p class="lg"><span><span class="sw"></span>Unanswered</span><span><span class="sw mk"></span>For Review</span></p>';
 const N=()=>S.q.length;
 const num=s=>{s=String(s).replace(/ /g,'').replace(/,/g,'');const p=s.split('/');if(p.length===2&&p[0]!==''&&p[1]!=='')return Number(p[0])/Number(p[1]);return s===''?NaN:Number(s)};
-const okq=(x,u)=>x.g?(u!==-1&&[].concat(x.a).some(a=>{const p=num(u),r=num(a);return isNaN(r)?String(u).trim().toLowerCase()===String(a).trim().toLowerCase():Math.abs(p-r)<1e-6})):u===x.a;
+const okq=(x,u)=>x.g?(u!==-1&&[].concat(x.a).some(a=>{const p=num(u),r=num(a);if(isNaN(r))return String(u).trim().toLowerCase()===String(a).trim().toLowerCase();if(Math.abs(p-r)<1e-6)return true;
+ /* SAT rule: a long decimal may be truncated or rounded (e.g. 2/3 as .666, .667, 0.666) */
+ const m=String(u).trim().match(/^-?\d*\.(\d{3,})$/);if(!m)return false;const k=10**m[1].length;return Math.abs(Math.trunc(r*k)/k-p)<1e-9||Math.abs(Math.round(r*k)/k-p)<1e-9})):u===x.a;
 function start(T,u,m){
   const n=T.q.length;
   S={T,q:T.q,i:0,v:"t",a:Array(n).fill(-1),m:Array(n).fill(0),x:T.q.map(()=>[0,0,0,0]),e:0,mins:m>0?m:T.mins,u,t:Math.round((m>0?m:T.mins)*60),h:0,nav:0,tt:Array(n).fill(0),f:"a",hl:{}};
@@ -591,6 +603,16 @@ function heatHTML(LG){const t0=dayK(Date.now()),cnt={};LG.forEach(e=>{const k=da
  const st=new Date(t0);st.setDate(st.getDate()-st.getDay()-7*15);let h='';
  for(let i=0;i<112;i++){const d=new Date(st);d.setDate(st.getDate()+i);const k=d.getTime(),n=cnt[k]||0;h+=k>t0?'<i class="fut"></i>':`<i class="l${n?n<5?1:n<15?2:n<30?3:4:0}" title="${d.toLocaleDateString()}: ${n} question${n===1?'':'s'}"></i>`}
  return `<div class="hm" role="img" aria-label="Practice activity, last 16 weeks">${h}</div><div class="an-ax"><span></span><span class="hm-k">Less <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> More</span></div>`}
+async function printMiss(sec){const E=stats().E.filter(x=>!x.s.r&&(sec==='a'||x.it.s===sec)).sort((a,b)=>b.s.d-a.s.d).slice(0,40);if(!E.length)return;
+ const box=document.getElementById('pm')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'pm'}));
+ const Q=(await Promise.all(E.map(x=>getQ(x.it).then(d=>[x,mkQ(x.it,d)]).catch(()=>null)))).filter(Boolean);
+ box.innerHTML=`<h1>Greenbook · Mistake sheet</h1><p class="pm-sub">${new Date().toLocaleDateString()} · ${Q.length} most recent misses${sec!=='a'?' · '+TS[sec]:''}. Cover the answer, solve again, then check.</p>`+Q.map(([x,q],i)=>{const u=x.s.a,w=WHY[x.it.id],wt=w&&WHYS.find(z=>z[0]===w[0]);
+  const ch=q.c&&!q.g?`<ol class="pm-c">${q.c.map((c,j)=>`<li class="${j===q.a?'ok':''}"><b>${L[j]}.</b> <span>${q.cw?img(c,q.cw[j]):esc(c)}</span>${j===u?' <em>← your answer</em>':''}</li>`).join('')}</ol><p>Correct: <b>${L[q.a]}</b></p>`:`<p>Your answer: <b>${esc(u)}</b> · Correct: <b>${esc([].concat(q.a).join(' or '))}</b></p>`;
+  return `<section class="pm-q"><h2>${i+1}. ${esc(x.it.k)} <small>${TS[x.it.s]} · ${DFN[x.it.f]} · ID ${x.it.id}${wt?' · '+wt[1]:''}</small></h2>${qtx(q)}${q.s&&!q._m?`<p><b>${esc(q.s)}</b></p>`:''}${ch}<div class="pm-e"><b>Explanation</b>${rat(q)}</div></section>`}).join('');
+ await Promise.all([...box.querySelectorAll('img')].map(im=>im.complete?1:new Promise(r=>{im.onload=im.onerror=r})));
+ document.body.classList.add('printing');setTimeout(()=>window.print(),50)}
+window.addEventListener('afterprint',()=>document.body.classList.remove('printing'));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-print]');if(!b)return;b.disabled=true;b.textContent='Preparing…';printMiss(AN.sec).finally(()=>{b.disabled=false;b.textContent='Print mistake sheet'})});
 const topSk=()=>skillAgg(stats().E).filter(o=>o.n>=3&&o.imp>0.0005).sort((a,b)=>b.imp-a.imp);
 /* Why a question was missed: tagged after Check, summarized on Analyze */
 let WHY=ST('gb_why')||{};const WHYS=[['c','Careless slip'],['k','Didn\u2019t know how'],['r','Misread it'],['t','Ran out of time / guessed']];
@@ -632,7 +654,7 @@ function anV(){
  const pacing=`<div class="an-card"><h3>Pacing</h3>${tq.length?`<div class="an-q"><div class="qa"><b>${q4.a}</b>Fast &amp; right</div><div class="qb"><b>${q4.b}</b>Slow but right</div><div class="qc"><b>${q4.c}</b>Fast &amp; wrong</div><div class="qd"><b>${q4.d}</b>Slow &amp; wrong</div></div>
   <p class="hint">“Fast” means within test pace (R&amp;W ${fmt(PACE.rw)}, Math ${fmt(PACE.m)} per question). ${q4.c>q4.d?'Most misses come when you go fast: slow down and re-read the question.':q4.d?'Most misses come after spending a long time: when stuck, guess, mark it and move on.':''}</p>
   <div class="an-ft">${byF.filter(f=>f[2]).map(([f,t])=>`<span>${DFN[f]} <b>${fmt(t)}</b></span>`).join('')}</div>`:'<p class="hint">Solve questions to see your pacing.</p>'}</div>`;
- const mist=`<div class="an-card"><h3>Mistakes to fix</h3>${ms?`<div class="an-ml"><div><b>${ms}</b><span>missed in total</span><button class="btn alt sm" data-a="hq" data-q="miss">Redo 10</button></div>
+ const mist=`<div class="an-card"><h3>Mistakes to fix</h3>${ms?`<div class="an-ml"><div><b>${ms}</b><span>missed in total · <button class="lk" data-print="1">Print mistake sheet</button></span><button class="btn alt sm" data-a="hq" data-q="miss">Redo 10</button></div>
   <div><b>${em}</b><span>easy questions missed. On the adaptive test, these cost the most</span>${em?'<button class="btn alt sm" data-a="hq" data-q="em">Redo</button>':''}</div>
   <div><b>${rush}</b><span>rushed: wrong in under half the test pace</span>${rush?'<button class="btn alt sm" data-a="hq" data-q="rush">Redo</button>':''}</div>
   <div><b>${srsDue().filter(x=>inS(x.s)).length}</b><span>due in Smart review today</span>${srsDue().length?'<button class="btn alt sm" data-a="hq" data-q="srs">Review</button>':''}</div></div>${(()=>{const wm=E.filter(x=>!x.s.r&&WHY[x.it.id]&&WHY[x.it.id][1]>=x.s.d-36e5),c={};wm.forEach(x=>{const k=WHY[x.it.id][0];c[k]=(c[k]||0)+1});const top=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];
