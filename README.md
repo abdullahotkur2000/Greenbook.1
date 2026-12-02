@@ -8,6 +8,17 @@ A free, offline-capable, Bluebook-style practice app for the digital SAT. It run
 - **Vocab notebook** with spaced repetition, built from words you highlight while solving
 - **Installable PWA** that works offline once questions are saved to the device
 
+## What's new in v4.1
+
+| Area | Change |
+| --- | --- |
+| **Why you missed it** | After a wrong answer in the Library, tap a reason: careless slip, didn't know how, misread, or ran out of time. Analyze shows the mix and a specific fix for your most common one. |
+| **Today's plan** (Home) | Replaces the bare goal card with three steps: clear Smart review, drill your top-priority skill, and (in the last two weeks) take a timed module. Shows a countdown to your SAT date. |
+| **One skill ranking everywhere** | Home "Skills to work on", the "Top priority skill" quick practice and Analyze "Study next" now use the same points-to-gain ranking. Before, Home picked the lowest ratio, so a skill at 1/3 could outrank one at 20/40. |
+| **Starter vocab deck** | 60 common Words in Context words with definitions and example sentences, added in one tap. They work in all four Vocab modes. |
+| **Test score estimate** | Test results use the same scale as Analyze. Full tests show R&W, Math and Total separately instead of one 200–800 number from the whole test. |
+| **Sturdier settings** | A damaged theme setting (for example from an old backup) no longer removes the accent color from the menu. |
+
 ## What's new in v4: a smarter Analyze page
 
 | Area | Change |
